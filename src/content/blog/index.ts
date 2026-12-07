@@ -28,8 +28,10 @@ import spiderControlOntarioCa from "./spider-control-ontario-ca";
 import antControlOntarioCa from "./ant-control-ontario-ca";
 import antControlFontanaCa from "./ant-control-fontana-ca";
 import spiderControlFontanaCa from "./spider-control-fontana-ca";
+import antControlPomonaCa from "./ant-control-pomona-ca";
 
 export const BLOG_POSTS: BlogPost[] = [
+  antControlPomonaCa,
   spiderControlFontanaCa,
   antControlFontanaCa,
   antControlOntarioCa,
