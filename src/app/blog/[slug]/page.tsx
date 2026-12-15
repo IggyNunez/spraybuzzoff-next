@@ -7,7 +7,7 @@ import { Footer } from "@/components/layout/Footer";
 import { BreadcrumbJsonLd, BlogPostingJsonLd } from "@/components/seo/JsonLd";
 import { BLOG_POSTS } from "@/content/blog";
 
-const SITE = "https://spraybuzzoff.com";
+const SITE = "https://www.spraybuzzoff.com";
 
 export function generateStaticParams() {
   return BLOG_POSTS.map((p) => ({ slug: p.slug }));

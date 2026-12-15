@@ -30,14 +30,14 @@ export function LocalBusinessJsonLd() {
   const data = {
     "@context": "https://schema.org",
     "@type": ["LocalBusiness", "PestControlService"],
-    "@id": "https://spraybuzzoff.com/#organization",
+    "@id": "https://www.spraybuzzoff.com/#organization",
     name: "Buzz Off",
     alternateName: ["Spray Buzz Off", "Buzz Off Pest Prevention", "Buzz Off Pest Control"],
     description:
       "Buzz Off provides 100% plant-based, FIFRA 25(b) exempt pest control services across the Inland Empire, San Gabriel Valley, and Orange County. Safe for kids, pets, and the environment. No contracts.",
-    url: "https://spraybuzzoff.com",
-    logo: "https://spraybuzzoff.com/assets/spraybuzzoffLogo.png",
-    image: "https://spraybuzzoff.com/assets/og-home.jpg",
+    url: "https://www.spraybuzzoff.com",
+    logo: "https://www.spraybuzzoff.com/assets/spraybuzzoffLogo.png",
+    image: "https://www.spraybuzzoff.com/assets/og-home.jpg",
     telephone: "+19098988955",
     email: "Buzz@spraybuzzoff.com",
     priceRange: "$$",
@@ -189,7 +189,7 @@ export function CityServiceJsonLd({
   geo: { lat: number; lng: number };
   description: string;
 }) {
-  const url = `https://spraybuzzoff.com/pest-control/${citySlug}`;
+  const url = `https://www.spraybuzzoff.com/pest-control/${citySlug}`;
   const data = {
     "@context": "https://schema.org",
     "@graph": [
@@ -202,7 +202,7 @@ export function CityServiceJsonLd({
         telephone: "+19098988955",
         email: "Buzz@spraybuzzoff.com",
         priceRange: "$$",
-        image: "https://spraybuzzoff.com/assets/og-home.jpg",
+        image: "https://www.spraybuzzoff.com/assets/og-home.jpg",
         address: {
           "@type": "PostalAddress",
           addressLocality: cityName,
@@ -223,7 +223,7 @@ export function CityServiceJsonLd({
           },
           geoRadius: "16000",
         },
-        parentOrganization: { "@id": "https://spraybuzzoff.com/#organization" },
+        parentOrganization: { "@id": "https://www.spraybuzzoff.com/#organization" },
         openingHoursSpecification: [
           {
             "@type": "OpeningHoursSpecification",
@@ -289,7 +289,7 @@ export function BlogPostingJsonLd({
     heroImage?: { path: string; alt: string };
   };
 }) {
-  const url = `https://spraybuzzoff.com/blog/${post.slug}`;
+  const url = `https://www.spraybuzzoff.com/blog/${post.slug}`;
   const data: Record<string, unknown> = {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
@@ -300,15 +300,15 @@ export function BlogPostingJsonLd({
     datePublished: post.datePublished,
     dateModified: post.datePublished,
     ...(post.heroImage
-      ? { image: `https://spraybuzzoff.com${post.heroImage.path}` }
+      ? { image: `https://www.spraybuzzoff.com${post.heroImage.path}` }
       : {}),
     author: {
       "@type": "Organization",
       name: post.author,
-      url: "https://spraybuzzoff.com",
+      url: "https://www.spraybuzzoff.com",
     },
     publisher: {
-      "@id": "https://spraybuzzoff.com/#organization",
+      "@id": "https://www.spraybuzzoff.com/#organization",
     },
     mainEntityOfPage: {
       "@type": "WebPage",
@@ -316,7 +316,7 @@ export function BlogPostingJsonLd({
     },
     isPartOf: {
       "@type": "Blog",
-      "@id": "https://spraybuzzoff.com/blog",
+      "@id": "https://www.spraybuzzoff.com/blog",
     },
   };
 

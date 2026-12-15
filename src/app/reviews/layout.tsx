@@ -5,12 +5,12 @@ export const metadata: Metadata = {
   title: "Reviews | Buzz Off Plant-Based Pest Control",
   description:
     `Read ${TOTAL_REVIEW_COUNT} real 5-star reviews from families across the Inland Empire and San Gabriel Valley. See why homeowners trust Buzz Off for 100% plant-based pest control.`,
-  alternates: { canonical: "https://spraybuzzoff.com/reviews" },
+  alternates: { canonical: "https://www.spraybuzzoff.com/reviews" },
   openGraph: {
     title: "Reviews | Buzz Off Plant-Based Pest Control",
     description:
       `Read ${TOTAL_REVIEW_COUNT} real 5-star reviews from families across the Inland Empire and San Gabriel Valley.`,
-    url: "https://spraybuzzoff.com/reviews",
+    url: "https://www.spraybuzzoff.com/reviews",
   },
 };
 

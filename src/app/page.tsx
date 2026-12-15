@@ -20,7 +20,7 @@ export const metadata: Metadata = {
   title: "Plant-Based Pest Control in the Inland Empire & SGV | Buzz Off",
   description:
     "100% plant-based pest control serving Rancho Cucamonga, Upland, Ontario, Claremont & more. FIFRA 25(b) exempt. Safe for kids & pets. No contracts. Family-owned.",
-  alternates: { canonical: "https://spraybuzzoff.com" },
+  alternates: { canonical: "https://www.spraybuzzoff.com" },
 };
 
 export default function Home() {

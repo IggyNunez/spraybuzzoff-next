@@ -8,7 +8,7 @@ import { CityServiceJsonLd, BreadcrumbJsonLd, FAQJsonLd } from "@/components/seo
 import { CITIES, getCityBySlug } from "@/lib/cities";
 import { BookNowButton } from "@/components/ui/BookNowButton";
 
-const SITE = "https://spraybuzzoff.com";
+const SITE = "https://www.spraybuzzoff.com";
 
 export function generateStaticParams() {
   return CITIES.map((c) => ({ city: c.slug }));

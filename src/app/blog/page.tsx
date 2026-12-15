@@ -4,7 +4,7 @@ import { Nav } from "@/components/layout/Nav";
 import { Footer } from "@/components/layout/Footer";
 import { BLOG_POSTS } from "@/content/blog";
 
-const SITE = "https://spraybuzzoff.com";
+const SITE = "https://www.spraybuzzoff.com";
 
 export const metadata: Metadata = {
   title: "Pest Control Tips & Guides | Spray Buzz Off Blog",

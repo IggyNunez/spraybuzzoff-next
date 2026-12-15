@@ -7,7 +7,7 @@
  */
 
 export const SITE = {
-  url: "https://spraybuzzoff.com",
+  url: "https://www.spraybuzzoff.com",
   // Verified in Search Console as a DOMAIN property (not URL-prefix),
   // so the property identifier is the sc-domain: form.
   searchConsoleUrl: "sc-domain:spraybuzzoff.com",

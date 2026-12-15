@@ -6,7 +6,7 @@ import { BreadcrumbJsonLd } from "@/components/seo/JsonLd";
 import { CITIES } from "@/lib/cities";
 import { SERVICE_AREA_REGIONS, SERVICE_AREAS } from "@/lib/constants";
 
-const SITE = "https://spraybuzzoff.com";
+const SITE = "https://www.spraybuzzoff.com";
 
 export const metadata: Metadata = {
   title: "Pest Control Service Areas | Inland Empire, San Gabriel Valley & Orange County",
