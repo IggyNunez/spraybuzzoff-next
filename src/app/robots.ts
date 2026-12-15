@@ -9,6 +9,6 @@ export default function robots(): MetadataRoute.Robots {
         disallow: ["/api/", "/_next/"],
       },
     ],
-    sitemap: "https://spraybuzzoff.com/sitemap.xml",
+    sitemap: "https://www.spraybuzzoff.com/sitemap.xml",
   };
 }

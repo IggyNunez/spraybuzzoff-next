@@ -6,8 +6,8 @@ Tagline: "Pest Control for the Non-Toxic Era. Live Outside Again, Naturally." Li
 
 ## Services
 
-- [Services overview](https://spraybuzzoff.com/services): All treatment options, plant-based approach, and what's included in each service
-- [Plans and pricing](https://spraybuzzoff.com/#plans): Recurring and one-time pricing structure
+- [Services overview](https://www.spraybuzzoff.com/services): All treatment options, plant-based approach, and what's included in each service
+- [Plans and pricing](https://www.spraybuzzoff.com/#plans): Recurring and one-time pricing structure
 - Mosquito prevention: Natural mosquito control for yards using botanical fogging, granular treatments, and bait stations. Recurring bi-weekly service March through November.
 - General pest prevention: Ongoing plant-based protection against ants, spiders, roaches, earwigs, fleas, ticks, silverfish.
 - Interior treatments: Safe indoor pest treatment using botanical products, crack-and-crevice dust application.
@@ -28,32 +28,32 @@ Same-day and next-day service is typically available throughout the service area
 
 City-specific pages with neighborhoods, ZIP codes, and common-pest information:
 
-- [Rancho Cucamonga, CA](https://spraybuzzoff.com/pest-control/rancho-cucamonga): San Bernardino County - Alta Loma, Etiwanda, Victoria Gardens, Terra Vista
-- [Upland, CA](https://spraybuzzoff.com/pest-control/upland): San Bernardino County - San Antonio Heights, Downtown, Sycamore Hills, College Heights
-- [Ontario, CA](https://spraybuzzoff.com/pest-control/ontario): San Bernardino County
-- [Claremont, CA](https://spraybuzzoff.com/pest-control/claremont): Los Angeles County
-- [Glendora, CA](https://spraybuzzoff.com/pest-control/glendora): Los Angeles County
-- [San Dimas, CA](https://spraybuzzoff.com/pest-control/san-dimas): Los Angeles County
-- [Fontana, CA](https://spraybuzzoff.com/pest-control/fontana): San Bernardino County
-- [Pomona, CA](https://spraybuzzoff.com/pest-control/pomona): Los Angeles County
+- [Rancho Cucamonga, CA](https://www.spraybuzzoff.com/pest-control/rancho-cucamonga): San Bernardino County - Alta Loma, Etiwanda, Victoria Gardens, Terra Vista
+- [Upland, CA](https://www.spraybuzzoff.com/pest-control/upland): San Bernardino County - San Antonio Heights, Downtown, Sycamore Hills, College Heights
+- [Ontario, CA](https://www.spraybuzzoff.com/pest-control/ontario): San Bernardino County
+- [Claremont, CA](https://www.spraybuzzoff.com/pest-control/claremont): Los Angeles County
+- [Glendora, CA](https://www.spraybuzzoff.com/pest-control/glendora): Los Angeles County
+- [San Dimas, CA](https://www.spraybuzzoff.com/pest-control/san-dimas): Los Angeles County
+- [Fontana, CA](https://www.spraybuzzoff.com/pest-control/fontana): San Bernardino County
+- [Pomona, CA](https://www.spraybuzzoff.com/pest-control/pomona): Los Angeles County
 
 ## Contact and booking
 
-- [Contact page](https://spraybuzzoff.com/contact): Phone, email, and contact form
+- [Contact page](https://www.spraybuzzoff.com/contact): Phone, email, and contact form
 - [Online booking](https://portal.gorilladesk.com/spraybuzzoff): Schedule directly via the booking portal
 - Phone: (909) 898-8955
 - Email: Buzz@spraybuzzoff.com
 
 ## About
 
-- [About us](https://spraybuzzoff.com/about-us): Company story, family ownership, why we built a plant-based service
-- [Customer reviews](https://spraybuzzoff.com/reviews): Testimonials from across the Inland Empire and San Gabriel Valley
+- [About us](https://www.spraybuzzoff.com/about-us): Company story, family ownership, why we built a plant-based service
+- [Customer reviews](https://www.spraybuzzoff.com/reviews): Testimonials from across the Inland Empire and San Gabriel Valley
 
 ## Optional
 
-- [Sitemap (XML)](https://spraybuzzoff.com/sitemap.xml): Full machine-readable list of all pages
-- [Privacy policy](https://spraybuzzoff.com/privacy)
-- [Terms of service](https://spraybuzzoff.com/terms)
+- [Sitemap (XML)](https://www.spraybuzzoff.com/sitemap.xml): Full machine-readable list of all pages
+- [Privacy policy](https://www.spraybuzzoff.com/privacy)
+- [Terms of service](https://www.spraybuzzoff.com/terms)
 
 ## Active ingredients (all FIFRA 25(b) exempt)
 
