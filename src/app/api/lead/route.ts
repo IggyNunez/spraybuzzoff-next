@@ -5,6 +5,7 @@ import { validateLeadForm } from "@/lib/validation";
 import { sendLeadRescueEmail } from "@/lib/lead-alert";
 import { verifyTurnstile } from "@/lib/turnstile";
 import { screenLead } from "@/lib/screen-lead";
+import { sendToPestAi } from "@/lib/pest-ai";
 import type { LeadApiResponse, GDCustomerCreatePayload, LeadFormData } from "@/types";
 
 const PHONE_FALLBACK = "(909) 552-1718";
@@ -141,6 +142,10 @@ export async function POST(req: NextRequest) {
         message: "Your info has been received! We'll be in touch shortly.",
       });
     }
+
+    /* Copy the lead to Pest AI first, so it gets it even if GorillaDesk fails.
+     * Never throws. */
+    await sendToPestAi(sanitized);
 
     /* Build GorillaDesk customer payload */
     const gd = getGorillaDesk();
