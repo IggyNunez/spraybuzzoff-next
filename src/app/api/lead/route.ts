@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { timingSafeEqual } from "node:crypto";
 import { getGorillaDesk, GorillaApiError } from "@/lib/gorilladesk";
 import { validateLeadForm } from "@/lib/validation";
-import { sendLeadRescueEmail } from "@/lib/lead-alert";
+import { sendLeadRescueEmail, sendLeadCopy } from "@/lib/lead-alert";
 import { verifyTurnstile } from "@/lib/turnstile";
 import { screenLead } from "@/lib/screen-lead";
 import { sendToPestAi } from "@/lib/pest-ai";
@@ -145,7 +145,8 @@ export async function POST(req: NextRequest) {
 
     /* Copy the lead to Pest AI first, so it gets it even if GorillaDesk fails.
      * Never throws. */
-    await sendToPestAi(sanitized);
+    // Pest AI and the dashboard copy run side by side; neither ever throws.
+    await Promise.all([sendToPestAi(sanitized), sendLeadCopy(sanitized)]);
 
     /* Build GorillaDesk customer payload */
     const gd = getGorillaDesk();

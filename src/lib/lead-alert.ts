@@ -154,3 +154,51 @@ export async function sendLeadRescueEmail(
     return false;
   }
 }
+
+/* ── Lead copy for the client dashboard ──
+ * Every real lead, also mailed as plain "Key: value" lines so the Apps Script
+ * dashboard (plaintalkdev tools/client-dashboard-spraybuzzoff) can count it. It
+ * reads from:leads@email.plaintalk.dev subject:"New inquiry", so keep the sender,
+ * the subject prefix and the line labels in step with its parseLead().
+ * Never throws: the dashboard copy must not cost or delay the lead.
+ */
+export function leadCity(address: string | undefined): string {
+  const parts = (address || "").split(",").map((p) => p.trim()).filter(Boolean);
+  // "1 Main St, Upland, CA 91786" or "1 Main St, Upland"
+  return parts.length >= 3 ? parts[parts.length - 2] : parts.length === 2 ? parts[1] : "";
+}
+
+export async function sendLeadCopy(lead: LeadFormData): Promise<void> {
+  const apiKey = process.env.RESEND_API_KEY;
+  if (!apiKey) return;
+  const name = `${lead.firstName} ${lead.lastName}`.trim();
+  const city = leadCity(lead.address);
+  const lines = [
+    `Name: ${name}`,
+    `Email: ${lead.email}`,
+    `Phone: ${lead.phone || ""}`,
+    `Address: ${lead.address || ""}`,
+    `Service: ${lead.service || ""}`,
+    `Heard about us: ${lead.referral || ""}`,
+    `Message: ${(lead.message || "").replace(/\s*\n\s*/g, " ")}`,
+    "",
+    `Received: ${new Date().toISOString()}`,
+  ];
+  try {
+    const res = await fetch(RESEND_ENDPOINT, {
+      method: "POST",
+      headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
+      body: JSON.stringify({
+        from: "Buzz Off Leads <leads@email.plaintalk.dev>",
+        to: ["dev@ignacionunez.dev"],
+        reply_to: lead.email,
+        subject: `New inquiry · ${name}${city ? `, ${city}` : ""}`,
+        text: lines.join("\n"),
+      }),
+      signal: AbortSignal.timeout(SEND_TIMEOUT_MS),
+    });
+    if (!res.ok) console.error("[/api/lead] lead copy rejected by Resend:", res.status);
+  } catch (err) {
+    console.error("[/api/lead] lead copy failed:", err);
+  }
+}
