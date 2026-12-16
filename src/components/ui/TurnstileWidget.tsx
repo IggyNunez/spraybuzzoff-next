@@ -68,9 +68,24 @@ export function TurnstileWidget({
   );
 
   useEffect(() => {
-    if (!SITE_KEY) return;
+    if (!SITE_KEY || !el.current) return;
     let cancelled = false;
-    loadTurnstile()
+    // Cloudflare's check downloads about 1.8 MB, so wait until the form is near the screen.
+    let io: IntersectionObserver | undefined;
+    const nearForm = new Promise<void>((resolve) => {
+      io = new IntersectionObserver(
+        (entries) => {
+          if (entries.some((e) => e.isIntersecting)) {
+            io?.disconnect();
+            resolve();
+          }
+        },
+        { rootMargin: "800px 0px" }
+      );
+      io.observe(el.current!);
+    });
+    nearForm
+      .then(loadTurnstile)
       .then(() => {
         if (cancelled || !el.current || !window.turnstile) return;
         widgetId.current = window.turnstile.render(el.current, {
@@ -89,6 +104,7 @@ export function TurnstileWidget({
       .catch((err) => console.error(err));
     return () => {
       cancelled = true;
+      io?.disconnect();
       if (widgetId.current) window.turnstile?.remove(widgetId.current);
       widgetId.current = null;
       token.current = "";

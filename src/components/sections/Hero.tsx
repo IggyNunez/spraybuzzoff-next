@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useEffect } from "react";
+import { preload } from "react-dom";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { ButtonGold } from "@/components/ui/ButtonGold";
 import { StatsBar } from "@/components/sections/StatsBar";
@@ -20,6 +21,8 @@ const HOLD_MS = 3500;
 const FADE_MS = 700;
 
 export function Hero() {
+  // The poster is what phones paint first (Largest Contentful Paint) while the video loads.
+  preload("/assets/hero-poster.webp", { as: "image", fetchPriority: "high" });
   const sectionRef = useRef(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const { open: openBooking } = useBooking();
@@ -84,9 +87,12 @@ export function Hero() {
           autoPlay
           muted
           playsInline
+          poster="/assets/hero-poster.webp"
           className="w-full h-full object-cover transition-opacity duration-700 ease-out"
           aria-label="Buzz Off plant-based pest control technicians treating a family home in the Inland Empire"
         >
+          {/* Phones get a 720p copy (0.8 MB) instead of the 1080p file (3.9 MB). */}
+          <source src="/assets/hero-video-720.mp4" type="video/mp4" media="(max-width: 767px)" />
           <source src="/assets/hero-video.mp4" type="video/mp4" />
         </video>
       </motion.div>
