@@ -21,10 +21,10 @@ const HOLD_MS = 3500;
 const FADE_MS = 700;
 
 export function Hero() {
-  // The poster is what phones paint first (Largest Contentful Paint) while the video loads.
   preload("/assets/hero-poster.webp", { as: "image", fetchPriority: "high" });
   const sectionRef = useRef(null);
   const videoRef = useRef<HTMLVideoElement>(null);
+  const posterRef = useRef<HTMLImageElement>(null);
   const { open: openBooking } = useBooking();
 
   const { scrollYProgress } = useScroll({
@@ -63,9 +63,18 @@ export function Hero() {
       );
     };
 
+    // The still frame only covers the wait for the video; after that the loop dips to dark as before.
+    const hidePoster = () => posterRef.current?.style.setProperty("display", "none");
+    video.addEventListener("playing", hidePoster, { once: true });
+    // Start the video after the page has loaded, so it never competes with the first paint.
+    const start = () => void video.play().catch(() => {});
+    if (document.readyState === "complete") start();
+    else window.addEventListener("load", start, { once: true });
     video.addEventListener("timeupdate", rest);
     video.addEventListener("ended", rest);
     return () => {
+      window.removeEventListener("load", start);
+      video.removeEventListener("playing", hidePoster);
       video.removeEventListener("timeupdate", rest);
       video.removeEventListener("ended", rest);
       timers.forEach(clearTimeout);
@@ -82,13 +91,22 @@ export function Hero() {
         className="absolute inset-0 w-full h-[120%] z-0"
         style={{ y: videoY }}
       >
+        {/* First frame as a plain image: phones paint it at once (it is the Largest Contentful Paint) instead of waiting for the video. */}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          ref={posterRef}
+          src="/assets/hero-poster.webp"
+          alt=""
+          aria-hidden
+          fetchPriority="high"
+          className="absolute inset-0 w-full h-full object-cover"
+        />
         <video
           ref={videoRef}
-          autoPlay
+          preload="none"
           muted
           playsInline
-          poster="/assets/hero-poster.webp"
-          className="w-full h-full object-cover transition-opacity duration-700 ease-out"
+          className="relative w-full h-full object-cover transition-opacity duration-700 ease-out"
           aria-label="Buzz Off plant-based pest control technicians treating a family home in the Inland Empire"
         >
           {/* Phones get a 720p copy (0.8 MB) instead of the 1080p file (3.9 MB). */}
