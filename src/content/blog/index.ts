@@ -30,8 +30,22 @@ import antControlFontanaCa from "./ant-control-fontana-ca";
 import spiderControlFontanaCa from "./spider-control-fontana-ca";
 import antControlPomonaCa from "./ant-control-pomona-ca";
 import spiderControlPomonaCa from "./spider-control-pomona-ca";
+import waspControlRanchoCucamongaCa from "./wasp-control-rancho-cucamonga-ca";
+import waspControlOntarioCa from "./wasp-control-ontario-ca";
+import scorpionControlRanchoCucamonga from "./scorpion-control-rancho-cucamonga";
+import scorpionControlOntarioCa from "./scorpion-control-ontario-ca";
+import scorpionControlGlendoraCa from "./scorpion-control-glendora-ca";
+import fallPestControlRanchoCucamongaCa from "./fall-pest-control-rancho-cucamonga-ca";
+import tickControlRanchoCucamongaCa from "./tick-control-rancho-cucamonga-ca";
 
 export const BLOG_POSTS: BlogPost[] = [
+  tickControlRanchoCucamongaCa,
+  fallPestControlRanchoCucamongaCa,
+  scorpionControlGlendoraCa,
+  scorpionControlOntarioCa,
+  scorpionControlRanchoCucamonga,
+  waspControlOntarioCa,
+  waspControlRanchoCucamongaCa,
   spiderControlPomonaCa,
   antControlPomonaCa,
   spiderControlFontanaCa,
