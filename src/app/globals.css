@@ -55,6 +55,10 @@
   --font-body: var(--font-dm-sans), sans-serif;      /* DM Sans - body, UI, buttons */
   --font-quote: var(--font-playfair), serif;         /* Playfair Display Italic - quotes only */
 
+  /* Pop shadow: hard offset, no blur, from the client's Clicki page (Dec 2026).
+     Pair with border-2 border-brand-deep. Main buttons and a few key cards only. */
+  --shadow-pop: 0 4px 0 #154734;
+
   /* Keep legacy aliases */
   --font-candal: var(--font-caprasimo), Georgia, serif;
   --font-nunito: var(--font-dm-sans), sans-serif;
