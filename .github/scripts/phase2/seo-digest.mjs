@@ -16,11 +16,12 @@
  *   GOOGLE_OAUTH_REFRESH_TOKEN
  *   RESEND_API_KEY
  *   SC_SITE_URL                 e.g. "https://www.standoutexterior.com/"
- *   GBP_ACCOUNT_ID              (optional — skip GBP section if absent)
- *   GBP_LOCATION_ID             (optional)
+ *   GBP_ACCOUNT_ID / GBP_LOCATION_ID override the ids set below (optional)
+ *   GBP_MODE=locations          list the accounts and locations the token can see, then exit
  */
 import { getAccessToken, googleFetch } from "./google-auth.mjs";
-import { SITE, EMAIL } from "../../../seo-stack.config.mjs";
+import { fetchGbp, listLocations } from "./gbp.mjs";
+import { SITE, EMAIL, GBP as GBP_IDS } from "../../../seo-stack.config.mjs";
 
 const RESEND_ENDPOINT = "https://api.resend.com/emails";
 const FROM = EMAIL.from;
@@ -28,8 +29,10 @@ const TO = EMAIL.to;
 const CC = process.env.LEAD_INBOX_CC || EMAIL.cc || null;
 const PROJECT_NAME = SITE.projectName;
 const SITE_URL = process.env.SC_SITE_URL || SITE.searchConsoleUrl;
-const GBP_ACCOUNT = process.env.GBP_ACCOUNT_ID || null;
-const GBP_LOCATION = process.env.GBP_LOCATION_ID || null;
+const GBP = {
+  account: process.env.GBP_ACCOUNT_ID || GBP_IDS.account,
+  location: process.env.GBP_LOCATION_ID || GBP_IDS.location,
+};
 
 // ── Date helpers ──────────────────────────────────────────────────────
 function isoDate(d) {
@@ -62,38 +65,19 @@ async function searchAnalytics(accessToken, startDate, endDate, dimensions = [])
   });
 }
 
-// ── GBP helpers (optional) ────────────────────────────────────────────
-async function fetchGbpInsights(accessToken) {
-  if (!GBP_ACCOUNT || !GBP_LOCATION) {
-    console.log("[seo] GBP_ACCOUNT_ID/GBP_LOCATION_ID not set — skipping GBP section");
-    return null;
-  }
-  // Note: the Performance API was renamed; business.googleapis.com v1 is current.
-  const url = `https://businessprofileperformance.googleapis.com/v1/locations/${GBP_LOCATION}:fetchMultiDailyMetricsTimeSeries` +
-    `?dailyMetrics=BUSINESS_IMPRESSIONS_DESKTOP_MAPS&dailyMetrics=BUSINESS_IMPRESSIONS_MOBILE_MAPS` +
-    `&dailyMetrics=CALL_CLICKS&dailyMetrics=BUSINESS_DIRECTION_REQUESTS&dailyMetrics=WEBSITE_CLICKS` +
-    `&dailyRange.startDate.year=${LAST_30_START.slice(0, 4)}&dailyRange.startDate.month=${parseInt(LAST_30_START.slice(5, 7))}&dailyRange.startDate.day=${parseInt(LAST_30_START.slice(8, 10))}` +
-    `&dailyRange.endDate.year=${LAST_30_END.slice(0, 4)}&dailyRange.endDate.month=${parseInt(LAST_30_END.slice(5, 7))}&dailyRange.endDate.day=${parseInt(LAST_30_END.slice(8, 10))}`;
+// ── Business Profile (degrades to a one-line notice on any failure) ───
+async function fetchGbpSafe(accessToken) {
   try {
-    return await googleFetch(url, { accessToken });
+    return await fetchGbp(accessToken, GBP, {
+      currStart: LAST_30_START,
+      currEnd: LAST_30_END,
+      prevStart: PREV_30_START,
+      prevEnd: PREV_30_END,
+    });
   } catch (err) {
-    console.error("[seo] GBP fetch failed:", err.message);
+    console.error("[seo] Business Profile data unavailable:", String(err.message).slice(0, 400));
     return null;
   }
-}
-
-function sumGbpMetric(data, metricName) {
-  if (!data?.multiDailyMetricTimeSeries) return 0;
-  let total = 0;
-  for (const series of data.multiDailyMetricTimeSeries) {
-    for (const metric of series.dailyMetricTimeSeries || []) {
-      if (metric.dailyMetric !== metricName) continue;
-      for (const point of metric.timeSeries?.datedValues || []) {
-        total += Number(point.value || 0);
-      }
-    }
-  }
-  return total;
 }
 
 // ── Formatting ────────────────────────────────────────────────────────
@@ -148,30 +132,34 @@ function buildHtml({ scSummary, scPrev, topQueries, topPages, gbp }) {
     })
     .join("");
 
-  const gbpSection = gbp
+  const gbpRow = (label, curr, prev, first = false) => {
+    const d = delta(curr, prev);
+    const border = first ? "" : "border-top:1px solid #e5e7eb;";
+    return `
+          <tr>
+            <td style="padding:10px 0;${border}font-size:13px;color:#64748b;">${label}</td>
+            <td style="padding:10px 0;${border}text-align:right;"><span style="font-size:16px;font-weight:800;color:#0A2E5C;">${fmt(curr)}</span> <span style="font-size:11px;color:${d.color};">${formatDelta(d)}</span></td>
+          </tr>`;
+  };
+  const gbpBody = gbp
     ? `
-      <tr><td style="padding:20px 28px 0 28px;">
-        <div style="font-size:11px;letter-spacing:0.15em;text-transform:uppercase;color:#2B7DE9;font-weight:700;margin-bottom:12px;">Google Maps · last 30 days</div>
         <table role="presentation" width="100%" style="border-collapse:collapse;">
+          ${gbpRow("Profile views on Google Maps", gbp.curr.mapViews, gbp.prev.mapViews, true)}
+          ${gbpRow("Profile views on Google Search", gbp.curr.searchViews, gbp.prev.searchViews)}
+          ${gbpRow("Phone calls", gbp.curr.calls, gbp.prev.calls)}
+          ${gbpRow("Direction requests", gbp.curr.directions, gbp.prev.directions)}
+          ${gbpRow("Website clicks", gbp.curr.websiteClicks, gbp.prev.websiteClicks)}
           <tr>
-            <td style="padding:10px 0;font-size:13px;color:#64748b;">Map impressions</td>
-            <td style="padding:10px 0;text-align:right;font-size:16px;font-weight:800;color:#0A2E5C;">${fmt(gbp.impressions)}</td>
+            <td style="padding:10px 0;border-top:1px solid #e5e7eb;font-size:13px;color:#64748b;">Google rating</td>
+            <td style="padding:10px 0;border-top:1px solid #e5e7eb;text-align:right;"><span style="font-size:16px;font-weight:800;color:#0A2E5C;">${gbp.rating ? gbp.rating.toFixed(1) : "No rating"}</span> <span style="font-size:11px;color:#6B7280;">${fmt(gbp.totalReviews)} reviews · ${fmt(gbp.newReviews)} new in 30 days</span></td>
           </tr>
-          <tr>
-            <td style="padding:10px 0;border-top:1px solid #e5e7eb;font-size:13px;color:#64748b;">Phone calls</td>
-            <td style="padding:10px 0;border-top:1px solid #e5e7eb;text-align:right;font-size:16px;font-weight:800;color:#00A651;">${fmt(gbp.calls)}</td>
-          </tr>
-          <tr>
-            <td style="padding:10px 0;border-top:1px solid #e5e7eb;font-size:13px;color:#64748b;">Direction requests</td>
-            <td style="padding:10px 0;border-top:1px solid #e5e7eb;text-align:right;font-size:16px;font-weight:800;color:#0A2E5C;">${fmt(gbp.directions)}</td>
-          </tr>
-          <tr>
-            <td style="padding:10px 0;border-top:1px solid #e5e7eb;font-size:13px;color:#64748b;">Website clicks from map</td>
-            <td style="padding:10px 0;border-top:1px solid #e5e7eb;text-align:right;font-size:16px;font-weight:800;color:#0A2E5C;">${fmt(gbp.websiteClicks)}</td>
-          </tr>
-        </table>
-      </td></tr>`
-    : "";
+        </table>`
+    : `<div style="font-size:13px;color:#6B7280;">Business Profile data unavailable this month.</div>`;
+  const gbpSection = `
+      <tr><td style="padding:24px 32px 0 32px;">
+        <div style="font-size:11px;letter-spacing:0.15em;text-transform:uppercase;color:#2B7DE9;font-weight:700;margin-bottom:12px;">Google Business Profile · last 30 days vs previous 30</div>
+        ${gbpBody}
+      </td></tr>`;
 
   return `<!DOCTYPE html>
 <html><body style="margin:0;padding:0;background:#f5f7fa;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;">
@@ -272,6 +260,7 @@ function escapeHtml(s) {
 // ── Main ──────────────────────────────────────────────────────────────
 async function main() {
   const accessToken = await getAccessToken();
+  if (process.env.GBP_MODE === "locations") return listLocations(accessToken);
   console.log("[seo] fetching Search Console data…");
 
   const [summaryCurr, summaryPrev, queries, pages, gbpRaw] = await Promise.all([
@@ -279,7 +268,7 @@ async function main() {
     searchAnalytics(accessToken, PREV_30_START, PREV_30_END),
     searchAnalytics(accessToken, LAST_30_START, LAST_30_END, ["query"]),
     searchAnalytics(accessToken, LAST_30_START, LAST_30_END, ["page"]),
-    fetchGbpInsights(accessToken),
+    fetchGbpSafe(accessToken),
   ]);
 
   const scSummary = summaryCurr.rows?.[0] || { clicks: 0, impressions: 0, ctr: 0, position: 0 };
@@ -287,16 +276,12 @@ async function main() {
   const topQueries = (queries.rows || []).sort((a, b) => b.clicks - a.clicks);
   const topPages = (pages.rows || []).sort((a, b) => b.clicks - a.clicks);
 
-  const gbp = gbpRaw
-    ? {
-        impressions:
-          sumGbpMetric(gbpRaw, "BUSINESS_IMPRESSIONS_DESKTOP_MAPS") +
-          sumGbpMetric(gbpRaw, "BUSINESS_IMPRESSIONS_MOBILE_MAPS"),
-        calls: sumGbpMetric(gbpRaw, "CALL_CLICKS"),
-        directions: sumGbpMetric(gbpRaw, "BUSINESS_DIRECTION_REQUESTS"),
-        websiteClicks: sumGbpMetric(gbpRaw, "WEBSITE_CLICKS"),
-      }
-    : null;
+  const gbp = gbpRaw;
+  console.log(
+    gbp
+      ? `[seo] gbp: maps ${gbp.curr.mapViews} (prev ${gbp.prev.mapViews}) · search ${gbp.curr.searchViews} · calls ${gbp.curr.calls} · directions ${gbp.curr.directions} · site ${gbp.curr.websiteClicks} · rating ${gbp.rating} (${gbp.totalReviews} reviews, ${gbp.newReviews} new)`
+      : "[seo] gbp: unavailable",
+  );
 
   console.log(
     `[seo] clicks: ${scSummary.clicks} (prev ${scPrev.clicks}) · impressions: ${scSummary.impressions}`,
