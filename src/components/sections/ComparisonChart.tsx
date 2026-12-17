@@ -45,7 +45,7 @@ export function ComparisonChart() {
 
         {/* Table */}
         <motion.div
-          className="frost rounded-2xl overflow-hidden shadow-[0_8px_32px_rgba(0,0,0,0.06)]"
+          className="bg-white rounded-2xl overflow-hidden border-2 border-brand-deep shadow-pop"
           initial={{ opacity: 0, y: 30 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ delay: 0.3, duration: 0.6 }}

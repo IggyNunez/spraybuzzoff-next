@@ -26,7 +26,7 @@ export function Process() {
   const { open: openBooking } = useBooking();
 
   return (
-    <section ref={ref} className="relative py-24 md:py-32 bg-brand-cream">
+    <section ref={ref} className="relative py-24 md:py-32 bg-white">
       <div className="max-w-[1920px] mx-auto px-[clamp(20px,4vw,80px)]">
         {/* Header */}
         <div className="text-center mb-16">
@@ -76,7 +76,7 @@ export function Process() {
             {PROCESS_STEPS.map((step, i) => (
               <motion.div
                 key={step.num}
-                className="bg-white rounded-2xl border-t-[3px] border-brand-deep p-6 text-center shadow-[0_4px_20px_rgba(0,0,0,0.06)] hover:shadow-[0_8px_32px_rgba(0,0,0,0.10)] transition-shadow duration-300"
+                className="bg-brand-cream rounded-2xl border-2 border-brand-deep p-6 text-center shadow-pop"
                 initial={{ opacity: 0, y: 30 }}
                 animate={isInView ? { opacity: 1, y: 0 } : {}}
                 transition={{ delay: 0.15 + i * 0.1, duration: 0.5 }}

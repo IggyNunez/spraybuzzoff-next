@@ -127,10 +127,9 @@ export function Hero() {
         <HeroTitle
           variant="home"
           lines={[
-            <>Pest Control for</>,
-            // nowrap keeps "Non-Toxic" whole; on phones it split at the hyphen.
-            <span key="accent">
-              the <span className="whitespace-nowrap">Non-Toxic</span> Era.
+            <>Yes, it&rsquo;s natural.</>,
+            <span key="accent" className={HERO_TYPE.accent}>
+              Yes, it works.
             </span>,
           ]}
           delay={0.2}
@@ -156,7 +155,7 @@ export function Hero() {
         </motion.p>
 
         <motion.div
-          className="flex flex-col sm:flex-row gap-3 md:gap-4"
+          className="flex flex-col sm:flex-row gap-4"
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.9, ease: EASE }}

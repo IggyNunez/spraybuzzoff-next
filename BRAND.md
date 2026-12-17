@@ -89,9 +89,17 @@ Caprasimo as the closest licensed match. The Open Font License covers commercial
 
 | Variant | Classes |
 |---|---|
-| **Primary CTA** (`ButtonGold`, nav "Book Now") | `bg-brand-yellow text-brand-deep border-2 border-brand-deep rounded-full font-bold uppercase`, hover `bg-gold-400` |
+| **Primary CTA** (`ButtonGold`, nav "Book Now") | `bg-brand-yellow text-brand-deep border-2 border-brand-deep shadow-pop rounded-full font-bold uppercase`, hover `bg-gold-400` |
 | **Outline** (`ButtonOutline`) | `border-2 border-brand-deep text-brand-deep`, hover `bg-brand-deep text-white` |
 | **Ghost on dark** | `border border-white/20 bg-white/[0.08] text-white` |
+
+### Pop shadow
+
+From the client's Clicki referral page (Dorrin, Dec 2026): a 2px `brand-deep` outline and a hard
+`0 4px 0` shadow in `brand-deep`, no blur. Classes: `border-2 border-brand-deep shadow-pop`.
+Use it on the main yellow buttons and a few key cards (today: How It Works steps, in cream on
+white, and the comparison table). If everything has it, nothing pops. It disappears on
+`brand-deep` and `brand-deeper` backgrounds.
 
 ### Section patterns
 
@@ -108,7 +116,7 @@ Caprasimo as the closest licensed match. The Open Font License covers commercial
 
 Every photo or video hero uses the shared pieces in `src/components/ui/PageHero.tsx`. Do not hand-roll a hero.
 
-- **Type** (`HERO_TYPE`): page heroes have a yellow tracked-caps eyebrow, a Caprasimo headline in white with highlighted words in `brand-yellow`, and DM Sans body. The home hero follows the sheet: all-caps white headline (`homeTitle`) with the tagline under it in Caprasimo, upright, in yellow (`tagline`).
+- **Type** (`HERO_TYPE`): page heroes have a yellow tracked-caps eyebrow, a Caprasimo headline in white with highlighted words in `brand-yellow`, and DM Sans body. The home hero headline (`homeTitle`) is sentence case on two lines, white then yellow, with a hard `brand-deep` shadow, like the Clicki page (client direction, Dec 2026, an exception to title caps). The tagline under it is Caprasimo, upright, in white (`tagline`).
 - **Headline** (`HeroTitle`): one array entry per line. Lines rise out of a mask on tablet and up. On phones they flow and the browser balances them.
 - **Overlay** (`HeroOverlay`): brand green (354 C) is the lead field for heroes, per the sheet. The home video takes a 354 C multiply wash; photos take a deep to bright green diagonal. This tints the footage green by design.
 - **Gutter** (`.hero-gutter`): matches the nav, so every headline sits directly under the logo.
