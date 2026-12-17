@@ -55,11 +55,14 @@ export async function fetchGbp(accessToken, { account, location }, { currStart, 
     performance(accessToken, location, currStart, currEnd),
     performance(accessToken, location, prevStart, prevEnd),
     // shortcut: newest 50 reviews only, so "new reviews" caps at 50 a month; page through if a client ever gets more.
-    googleFetch(`https://mybusiness.googleapis.com/v4/${account}/${location}/reviews?pageSize=50&orderBy=updateTime%20desc`, { accessToken }),
+    googleFetch(`https://mybusiness.googleapis.com/v4/${account}/${location}/reviews?pageSize=50&orderBy=updateTime%20desc`, { accessToken })
+      // Reviews live on the older v4 API; if it fails, keep the performance numbers.
+      .catch((err) => (console.error("[gbp] reviews unavailable:", String(err.message).slice(0, 300)), null)),
   ]);
   return {
     curr,
     prev,
+    reviewsOk: Boolean(reviews),
     rating: reviews?.averageRating ?? null,
     totalReviews: reviews?.totalReviewCount ?? 0,
     newReviews: countSince(reviews?.reviews, currStart),

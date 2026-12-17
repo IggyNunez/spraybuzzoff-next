@@ -151,7 +151,7 @@ function buildHtml({ scSummary, scPrev, topQueries, topPages, gbp }) {
           ${gbpRow("Website clicks", gbp.curr.websiteClicks, gbp.prev.websiteClicks)}
           <tr>
             <td style="padding:10px 0;border-top:1px solid #e5e7eb;font-size:13px;color:#64748b;">Google rating</td>
-            <td style="padding:10px 0;border-top:1px solid #e5e7eb;text-align:right;"><span style="font-size:16px;font-weight:800;color:#0A2E5C;">${gbp.rating ? gbp.rating.toFixed(1) : "No rating"}</span> <span style="font-size:11px;color:#6B7280;">${fmt(gbp.totalReviews)} reviews · ${fmt(gbp.newReviews)} new in 30 days</span></td>
+            <td style="padding:10px 0;border-top:1px solid #e5e7eb;text-align:right;">${gbp.reviewsOk ? `<span style="font-size:16px;font-weight:800;color:#0A2E5C;">${gbp.rating ? gbp.rating.toFixed(1) : "No rating"}</span> <span style="font-size:11px;color:#6B7280;">${fmt(gbp.totalReviews)} reviews · ${fmt(gbp.newReviews)} new in 30 days</span>` : `<span style="font-size:13px;color:#6B7280;">Unavailable this month</span>`}</td>
           </tr>
         </table>`
     : `<div style="font-size:13px;color:#6B7280;">Business Profile data unavailable this month.</div>`;
