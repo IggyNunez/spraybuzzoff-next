@@ -28,7 +28,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const blogRoutes: MetadataRoute.Sitemap = BLOG_POSTS.map((p) => ({
     url: `${BASE}/blog/${p.slug}`,
-    lastModified: new Date(p.datePublished),
+    lastModified: new Date(p.dateModified ?? p.datePublished),
     changeFrequency: "monthly",
     priority: 0.75,
   }));

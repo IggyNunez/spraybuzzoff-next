@@ -285,6 +285,7 @@ export function BlogPostingJsonLd({
     title: string;
     metaDescription: string;
     datePublished: string;
+    dateModified?: string;
     author: string;
     heroImage?: { path: string; alt: string };
   };
@@ -298,7 +299,7 @@ export function BlogPostingJsonLd({
     description: post.metaDescription,
     url,
     datePublished: post.datePublished,
-    dateModified: post.datePublished,
+    dateModified: post.dateModified ?? post.datePublished,
     ...(post.heroImage
       ? { image: `https://www.spraybuzzoff.com${post.heroImage.path}` }
       : {}),

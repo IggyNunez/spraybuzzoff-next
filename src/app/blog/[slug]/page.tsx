@@ -33,6 +33,7 @@ export async function generateMetadata({
       title: post.metaTitle,
       description: post.metaDescription,
       publishedTime: post.datePublished,
+      ...(post.dateModified ? { modifiedTime: post.dateModified } : {}),
       authors: [post.author],
     },
     robots: { index: true, follow: true },
