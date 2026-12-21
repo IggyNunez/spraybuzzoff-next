@@ -37,8 +37,10 @@ import scorpionControlOntarioCa from "./scorpion-control-ontario-ca";
 import scorpionControlGlendoraCa from "./scorpion-control-glendora-ca";
 import fallPestControlRanchoCucamongaCa from "./fall-pest-control-rancho-cucamonga-ca";
 import tickControlRanchoCucamongaCa from "./tick-control-rancho-cucamonga-ca";
+import rodentControlUplandCa from "./rodent-control-upland-ca";
 
 export const BLOG_POSTS: BlogPost[] = [
+  rodentControlUplandCa,
   tickControlRanchoCucamongaCa,
   fallPestControlRanchoCucamongaCa,
   scorpionControlGlendoraCa,
