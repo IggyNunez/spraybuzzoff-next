@@ -176,7 +176,7 @@ export function Nav() {
 
               <button
                 onClick={openBooking}
-                className="font-body text-[0.68rem] font-extrabold tracking-[0.08em] uppercase text-brand-deep bg-brand-yellow border-2 border-brand-deep shadow-[0_3px_0_var(--color-brand-deep)] hover:bg-gold-400 px-5 py-[6px] rounded-full transition-colors duration-200 ml-1 whitespace-nowrap"
+                className="font-body text-[0.68rem] font-extrabold tracking-[0.08em] uppercase text-brand-deep bg-brand-yellow border-2 border-brand-deep shadow-pop-sm hover:bg-gold-400 px-5 py-[6px] rounded-full transition-colors duration-200 ml-1 whitespace-nowrap"
               >
                 Book Now
               </button>
@@ -370,7 +370,7 @@ export function Nav() {
                   {/* Book Now */}
                   <motion.button
                     onClick={() => { closeMobile(); openBooking(); }}
-                    className="block w-full font-body text-[0.7rem] font-extrabold tracking-[0.08em] uppercase text-brand-deep bg-brand-yellow border-2 border-brand-deep shadow-[0_3px_0_var(--color-brand-deep)] hover:bg-gold-400 py-2 rounded-full transition-colors text-center"
+                    className="block w-full font-body text-[0.7rem] font-extrabold tracking-[0.08em] uppercase text-brand-deep bg-brand-yellow border-2 border-brand-deep shadow-pop-sm hover:bg-gold-400 py-2 rounded-full transition-colors text-center"
                     initial={{ opacity: 0, y: 8 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: 0.2, ease: EASE }}

@@ -205,7 +205,7 @@ export default async function CityPage({
                 { t: `Perimeter Protection in ${data.name}`, d: `Natural exterior barrier that keeps ${data.name} pests outside where they belong.` },
                 { t: `Rodent Station Maintenance in ${data.name}`, d: `Our Plus subscriptions add rodent station maintenance and monitoring to interior + exterior pest care. Inspection required.` },
               ].map((s) => (
-                <div key={s.t} className="border border-brand-deep/15 rounded-2xl p-6 hover:border-brand-deep/40 transition-colors">
+                <div key={s.t} className="bg-white border-2 border-brand-deep shadow-pop rounded-2xl p-6">
                   <h3 className="font-display text-[22px] text-brand-deep mb-2">{s.t}</h3>
                   <p className="text-[15px] leading-[1.55] text-neutral-700">{s.d}</p>
                 </div>

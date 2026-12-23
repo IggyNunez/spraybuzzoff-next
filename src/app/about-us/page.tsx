@@ -96,7 +96,7 @@ export default function AboutPage() {
           <div className="max-w-[1920px] mx-auto px-[clamp(20px,4vw,48px)]">
             <div className="grid md:grid-cols-2 gap-12 lg:gap-20 items-center">
               <FadeIn delay={0.1}>
-                <div className="relative rounded-2xl overflow-hidden shadow-2xl aspect-[4/5]">
+                <div className="relative rounded-2xl overflow-hidden border-2 border-brand-deep shadow-pop aspect-[4/5]">
                   <video
                     src="/assets/family-about-us.mp4"
                     autoPlay
@@ -211,7 +211,7 @@ export default function AboutPage() {
             </FadeIn>
 
             <FadeIn delay={0.2}>
-              <div className="rounded-2xl overflow-hidden shadow-lg" style={{ border: "1px solid rgba(21,71,52,0.12)" }}>
+              <div className="rounded-2xl overflow-hidden border-2 border-brand-deep shadow-pop-lg">
                 {/* Header row */}
                 <div className="grid grid-cols-3 font-body font-bold text-[0.78rem] tracking-[0.12em] uppercase" style={{ background: "#154734", color: "white" }}>
                   <div className="px-6 py-4">Feature</div>

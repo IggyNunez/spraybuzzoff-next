@@ -14,7 +14,7 @@ interface ButtonGoldProps {
 }
 
 const BASE =
-  "group inline-flex items-center justify-center gap-2 font-body text-[13px] font-bold tracking-[0.12em] uppercase text-brand-deep bg-brand-yellow border-2 border-brand-deep shadow-pop hover:shadow-[0_6px_0_var(--color-brand-deep)] active:shadow-[0_1px_0_var(--color-brand-deep)] hover:bg-gold-400 px-10 py-4 rounded-full transition-[background-color,box-shadow] duration-200 cursor-pointer";
+  "group inline-flex items-center justify-center gap-2 font-body text-[13px] font-bold tracking-[0.12em] uppercase text-brand-deep bg-brand-yellow border-2 border-brand-deep shadow-pop hover:shadow-pop-lg active:shadow-[1px_1px_0_var(--color-brand-deep)] hover:bg-gold-400 px-10 py-4 rounded-full transition-[background-color,box-shadow] duration-200 cursor-pointer";
 
 // Lifts off its hard shadow on hover, presses into it on tap.
 const HOVER = { y: -2 };

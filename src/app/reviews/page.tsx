@@ -173,12 +173,7 @@ export default function ReviewsPage() {
               {REVIEWS.map((review, i) => (
                 <FadeIn key={`${review.name}-${i}`} delay={Math.min(i * 0.05, 0.4)}>
                   <div
-                    className="break-inside-avoid rounded-2xl p-6 flex flex-col gap-3"
-                    style={{
-                      background: "#fff",
-                      border: "1px solid rgba(21,71,52,0.08)",
-                      boxShadow: "0 2px 16px rgba(0,0,0,0.04)",
-                    }}
+                    className="break-inside-avoid rounded-2xl p-6 flex flex-col gap-3 bg-white border-2 border-brand-deep shadow-pop"
                   >
                     <div className="flex items-center justify-between">
                       <Stars rating={review.rating} />

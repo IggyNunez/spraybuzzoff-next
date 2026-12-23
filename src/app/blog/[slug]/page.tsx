@@ -158,7 +158,7 @@ export default async function BlogPostPage({
             <div className="flex flex-wrap gap-3 justify-center">
               <Link
                 href="/contact"
-                className="font-body text-[0.78rem] font-extrabold tracking-[0.08em] uppercase text-brand-deep bg-brand-yellow hover:bg-gold-400 px-8 py-4 rounded-full transition-colors"
+                className="font-body text-[0.78rem] font-extrabold tracking-[0.08em] uppercase text-brand-deep bg-brand-yellow border-2 border-brand-deep shadow-pop hover:bg-gold-400 px-8 py-4 rounded-full transition-colors"
               >
                 Get a Free Quote
               </Link>

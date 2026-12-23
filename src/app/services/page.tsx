@@ -148,7 +148,7 @@ export default function ServicesPage() {
               <div className={`grid md:grid-cols-2 gap-12 lg:gap-20 items-center ${svc.flip ? "md:[&>*:first-child]:order-2" : ""}`}>
                 {/* Image */}
                 <FadeIn delay={0.1}>
-                  <div className="relative rounded-2xl overflow-hidden shadow-xl aspect-[4/3]">
+                  <div className="relative rounded-2xl overflow-hidden border-2 border-brand-deep shadow-pop aspect-[4/3]">
                     <Image
                       src={svc.image}
                       alt={svc.imageAlt || svc.title}
@@ -255,8 +255,7 @@ export default function ServicesPage() {
               {PESTS_WE_TREAT.map((pest, i) => (
                 <FadeIn key={pest.name} delay={i * 0.07}>
                   <div
-                    className="rounded-2xl p-6 text-center flex flex-col items-center"
-                    style={{ background: "#fff", border: "1px solid rgba(21,71,52,0.1)", boxShadow: "0 2px 20px rgba(0,0,0,0.05)" }}
+                    className="rounded-2xl p-6 text-center flex flex-col items-center bg-white border-2 border-brand-deep shadow-pop"
                   >
                     <div className="w-16 h-16 mb-3 flex items-center justify-center">
                       {pest.SVG ? (

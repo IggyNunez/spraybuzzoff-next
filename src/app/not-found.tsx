@@ -124,7 +124,7 @@ export default function NotFound() {
                 <Link
                   key={c.title}
                   href={c.href}
-                  className="group border border-brand-deep/15 rounded-2xl p-7 bg-white hover:border-brand-deep hover:shadow-lg transition-all"
+                  className="group border-2 border-brand-deep shadow-pop rounded-2xl p-7 bg-white hover:shadow-pop-lg transition-shadow"
                 >
                   <h3 className="font-display text-[24px] text-brand-deep mb-2">{c.title}</h3>
                   <p className="text-[15px] leading-[1.55] text-neutral-700 mb-4">{c.desc}</p>

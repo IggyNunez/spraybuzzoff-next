@@ -170,8 +170,7 @@ export default function ContactPage() {
                       <motion.div
                         key={t.label}
                         whileHover="hover"
-                        className="rounded-xl p-4"
-                        style={{ background: "#fff", border: "1px solid rgba(21,71,52,0.1)", boxShadow: "0 2px 12px rgba(0,0,0,0.04)" }}
+                        className="rounded-xl p-4 bg-white border-2 border-brand-deep shadow-pop"
                       >
                         <BrandBadge glyph={t.glyph} size={40} delay={0.1 + ti * 0.08} />
                         <p className="font-body font-bold text-[0.82rem] mt-2 mb-0.5" style={{ color: "#1C2B1E" }}>{t.label}</p>
@@ -215,8 +214,7 @@ export default function ContactPage() {
               {/* Right - form */}
               <FadeIn delay={0.15}>
                 <div
-                  className="rounded-2xl p-8 lg:p-10"
-                  style={{ background: "#fff", boxShadow: "0 4px 40px rgba(21,71,52,0.08)", border: "1px solid rgba(21,71,52,0.08)" }}
+                  className="rounded-2xl p-8 lg:p-10 bg-white border-2 border-brand-deep shadow-pop-lg"
                 >
                   {submitted ? (
                     <div className="flex flex-col items-center justify-center h-full py-12 text-center">

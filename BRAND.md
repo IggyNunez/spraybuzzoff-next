@@ -95,11 +95,18 @@ Caprasimo as the closest licensed match. The Open Font License covers commercial
 
 ### Pop shadow
 
-From the client's Clicki referral page (Dorrin, Dec 2026): a 2px `brand-deep` outline and a hard
-`0 4px 0` shadow in `brand-deep`, no blur. Classes: `border-2 border-brand-deep shadow-pop`.
-Use it on the main yellow buttons and a few key cards (today: How It Works steps, in cream on
-white, and the comparison table). If everything has it, nothing pops. It disappears on
-`brand-deep` and `brand-deeper` backgrounds.
+From the client's Clicki referral page and Dec 21, 2026 addendum, confirmed on the Dec 23 call: a 2px
+`brand-deep` outline and a hard shadow with no blur. **Always right and down**, so the whole site has
+one light source. Never hand-write an offset, use the tokens:
+
+| Token | Offset | Use |
+|---|---|---|
+| `shadow-pop` | 4px 5px | Yellow buttons, service, step and review cards |
+| `shadow-pop-sm` | 2px 3px | Nav "Book Now" |
+| `shadow-pop-lg` | 6px 8px | Featured panels: comparison tables, contact page form |
+| `shadow-pop-on-dark` | 6px 8px, 354 C green | Cards on deep green, where a deep green shadow disappears |
+
+Pair with `border-2 border-brand-deep`. Do not mix with soft, blurred card shadows.
 
 ### Section patterns
 

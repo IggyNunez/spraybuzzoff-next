@@ -56,8 +56,13 @@
   --font-quote: var(--font-playfair), serif;         /* Playfair Display Italic - quotes only */
 
   /* Pop shadow: hard offset, no blur, from the client's Clicki page (Dec 2026).
-     Pair with border-2 border-brand-deep. Main buttons and a few key cards only. */
-  --shadow-pop: 0 4px 0 #154734;
+     Pair with border-2 border-brand-deep. Always right and down, so the whole site
+     has one light source (4px/5px and 6px/8px are the client's Dec 21 spec). */
+  --shadow-pop: 4px 5px 0 #154734;
+  --shadow-pop-sm: 2px 3px 0 #154734;
+  --shadow-pop-lg: 6px 8px 0 #154734;
+  /* For cards on deep green, where a deep green shadow disappears. */
+  --shadow-pop-on-dark: 6px 8px 0 #00B140;
 
   /* Keep legacy aliases */
   --font-candal: var(--font-caprasimo), Georgia, serif;

@@ -22,7 +22,7 @@ function StarIcon() {
 function ReviewCard({ t, className = "" }: { t: Review; className?: string }) {
   return (
     <div
-      className={`relative bg-[#FAFAF7] rounded-[4px] p-8 border-l-[3px] border-brand-orange shadow-[0_2px_20px_rgba(0,0,0,0.05)] hover:shadow-[0_4px_24px_rgba(0,0,0,0.08)] transition-shadow duration-300 flex flex-col ${className}`}
+      className={`relative bg-white rounded-2xl p-8 border-2 border-brand-deep shadow-pop flex flex-col ${className}`}
     >
       {/* Stars */}
       <div className="flex gap-1 mb-4" aria-label={`${t.rating} out of 5 stars`}>
@@ -167,7 +167,7 @@ export function Testimonials() {
                     setCurrent(current - 1);
                   }
                 }}
-                className="cursor-grab active:cursor-grabbing"
+                className="cursor-grab active:cursor-grabbing pr-1.5 pb-2"
               >
                 <ReviewCard t={reviews[current]} />
               </motion.div>

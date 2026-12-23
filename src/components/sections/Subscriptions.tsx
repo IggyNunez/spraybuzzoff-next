@@ -154,10 +154,10 @@ function SubscriptionCard({
     <motion.article
       className={`relative flex flex-col rounded-2xl bg-brand-cream text-brand-dark ${
         sub.popular
-          ? "border-[3px] border-brand-orange shadow-[0_12px_40px_rgba(250,70,22,0.25)]"
+          ? "border-[3px] border-brand-orange shadow-pop-on-dark"
           : sub.plus
-            ? "border-[3px] border-brand-yellow shadow-[0_12px_40px_rgba(239,223,0,0.18)]"
-            : "border-[3px] border-transparent shadow-[0_4px_20px_rgba(0,0,0,0.18)]"
+            ? "border-[3px] border-brand-yellow shadow-pop-on-dark"
+            : "border-[3px] border-transparent shadow-pop-on-dark"
       } ${className}`}
       initial={{ opacity: 0, y: 40 }}
       animate={isInView ? { opacity: 1, y: 0 } : {}}

@@ -62,7 +62,7 @@ export default function ServiceAreasPage() {
                 <Link
                   key={c.slug}
                   href={`/pest-control/${c.slug}`}
-                  className="group border border-brand-deep/15 rounded-2xl p-6 hover:border-brand-deep hover:bg-brand-deep hover:text-white transition-colors"
+                  className="group bg-white border-2 border-brand-deep shadow-pop rounded-2xl p-6 hover:bg-brand-deep hover:text-white transition-colors"
                 >
                   <p className="font-body text-[0.7rem] tracking-[0.15em] uppercase text-brand-yellow mb-2">{c.county}</p>
                   <h2 className="font-display text-[22px] text-brand-deep group-hover:text-white mb-2">{c.name}</h2>
