@@ -148,7 +148,7 @@ export default function ServicesPage() {
               <div className={`grid md:grid-cols-2 gap-12 lg:gap-20 items-center ${svc.flip ? "md:[&>*:first-child]:order-2" : ""}`}>
                 {/* Image */}
                 <FadeIn delay={0.1}>
-                  <div className="relative rounded-2xl overflow-hidden border-2 border-brand-deep shadow-pop aspect-[4/3]">
+                  <div className="relative rounded-2xl overflow-hidden border-2 border-brand-deep shadow-pop bg-brand-deep aspect-[4/3]">
                     <Image
                       src={svc.image}
                       alt={svc.imageAlt || svc.title}

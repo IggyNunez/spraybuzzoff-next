@@ -115,7 +115,7 @@ export default async function BlogPostPage({
         <section className="section-card mt-2 bg-white">
           <div className="max-w-[780px] mx-auto px-[clamp(20px,4vw,48px)] py-16">
             {post.heroImage && (
-              <div className="mb-10 rounded-2xl overflow-hidden border-2 border-brand-deep shadow-pop-lg">
+              <div className="mb-10 rounded-2xl overflow-hidden border-2 border-brand-deep shadow-pop-lg bg-brand-deep">
                 <Image
                   src={post.heroImage.path}
                   alt={post.heroImage.alt}

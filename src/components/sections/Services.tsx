@@ -48,7 +48,7 @@ function FeaturedCardDesktop({
   const { open: openBooking } = useBooking();
   return (
     <motion.div
-      className="hidden md:block relative rounded-2xl overflow-hidden border-2 border-brand-deep shadow-pop group cursor-pointer"
+      className="hidden md:block relative rounded-2xl overflow-hidden border-2 border-brand-deep shadow-pop bg-brand-deep group cursor-pointer"
       style={{ aspectRatio: "4/3" }}
       initial={{ opacity: 0, y: 40 }}
       animate={isInView ? { opacity: 1, y: 0 } : {}}
@@ -150,7 +150,7 @@ function FeaturedCardMobile({
       transition={{ delay, duration: 0.6, ease: EASE }}
     >
       <div
-        className="relative w-full cursor-pointer rounded-2xl shadow-pop"
+        className="relative w-full cursor-pointer rounded-2xl shadow-pop bg-brand-deep"
         style={{ aspectRatio: "3/4" }}
         onClick={() => setFlipped(!flipped)}
       >
@@ -256,7 +256,7 @@ function SmallCardDesktop({
   const { open: openBooking } = useBooking();
   return (
     <motion.div
-      className="hidden md:block relative rounded-xl overflow-hidden border-2 border-brand-deep shadow-pop group cursor-pointer"
+      className="hidden md:block relative rounded-xl overflow-hidden border-2 border-brand-deep shadow-pop bg-brand-deep group cursor-pointer"
       style={{ aspectRatio: "3/4" }}
       initial={{ opacity: 0, y: 30 }}
       animate={isInView ? { opacity: 1, y: 0 } : {}}
@@ -328,7 +328,7 @@ function SmallCardMobile({
       transition={{ delay, duration: 0.5, ease: EASE }}
     >
       <div
-        className="relative w-full cursor-pointer rounded-xl shadow-pop"
+        className="relative w-full cursor-pointer rounded-xl shadow-pop bg-brand-deep"
         style={{ aspectRatio: wide ? "16/9" : "3/4" }}
         onClick={() => setFlipped(!flipped)}
       >

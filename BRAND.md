@@ -106,7 +106,7 @@ hand-written offset:
 | `shadow-pop-sm` | -2px 3px | Nav "Book Now", eyebrow pills |
 | `shadow-pop-lg` | -9px 10px | Featured panels: forms, comparison tables |
 
-Pair with `border-2 border-brand-deep`. Do not mix with soft, blurred card shadows.
+Pair with `border-2 border-brand-deep`. Photo cards also need `bg-brand-deep`, or the page shows through the seam. Do not mix with soft, blurred card shadows.
 
 Shared classes in `globals.css`: `btn-pop` (yellow), `btn-pop-white`, `eyebrow-pill` (small labels on green)
 and `pop-text` (yellow display type on green).

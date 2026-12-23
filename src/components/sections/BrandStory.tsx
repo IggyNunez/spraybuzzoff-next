@@ -23,7 +23,7 @@ export function BrandStory() {
         viewport={{ once: true, margin: "-80px" }}
         transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
       >
-        <div className="relative grid max-w-[640px] mx-auto xl:max-w-none xl:grid-cols-[600px_1fr] rounded-[30px] border-2 border-brand-deep shadow-pop-lg">
+        <div className="relative grid max-w-[640px] mx-auto xl:max-w-none xl:grid-cols-[600px_1fr] rounded-[30px] border-2 border-brand-deep shadow-pop-lg bg-brand-deep">
           {/* ZERO sticker: top right of the card on phones, on the photo/text seam from 1280px up */}
           <div
             aria-hidden
@@ -46,7 +46,7 @@ export function BrandStory() {
               extra height shows as sky (the gradient matches the photo's top row). */}
           <div
             className="relative order-2 xl:order-1 aspect-[1520/1722] xl:aspect-auto xl:min-h-[640px] rounded-b-[28px] xl:rounded-bl-[28px] xl:rounded-br-none xl:rounded-tl-[28px] overflow-hidden"
-            style={{ backgroundImage: "linear-gradient(to right, rgb(109,160,181), rgb(85,141,168))" }}
+            style={{ background: "linear-gradient(to right, rgb(109,160,181), rgb(85,141,168)) top / 100% 60% no-repeat" }}
           >
             <Image
               src="/assets/brand-story/owners-dorrin-maurice.jpg"
