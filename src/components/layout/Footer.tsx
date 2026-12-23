@@ -222,8 +222,8 @@ export function Footer() {
                 </svg>
                 909.898.8955
               </a>
-              <a href="mailto:Buzz@spraybuzzoff.com" className="flex items-center gap-2 font-body text-[0.85rem] text-white hover:text-white/80 transition-colors">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <a href="mailto:Buzz@spraybuzzoff.com" className="flex items-center gap-1.5 sm:gap-2 font-body text-[0.74rem] sm:text-[0.85rem] text-white hover:text-white/80 transition-colors">
+                <svg className="shrink-0" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                   <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
                   <polyline points="22,6 12,13 2,6"/>
                 </svg>
@@ -239,7 +239,7 @@ export function Footer() {
               <div className="pt-2">
                 <button
                   onClick={openBooking}
-                  className="group inline-flex items-center gap-2 font-body text-[0.78rem] font-extrabold tracking-[0.08em] uppercase text-brand-deep bg-white hover:bg-white/90 px-5 py-2.5 rounded-full transition-all hover:scale-105"
+                  className="group inline-flex items-center gap-2 font-body text-[0.78rem] font-extrabold tracking-[0.08em] uppercase text-brand-deep bg-brand-yellow hover:bg-gold-400 px-5 py-2.5 rounded-full transition-all hover:scale-105"
                 >
                   Book Now
                   <ArrowIcon className="group-hover:translate-x-1 transition-transform" />

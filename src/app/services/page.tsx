@@ -148,7 +148,7 @@ export default function ServicesPage() {
               <div className={`grid md:grid-cols-2 gap-12 lg:gap-20 items-center ${svc.flip ? "md:[&>*:first-child]:order-2" : ""}`}>
                 {/* Image */}
                 <FadeIn delay={0.1}>
-                  <div className="relative rounded-2xl overflow-hidden shadow-xl aspect-[4/3]">
+                  <div className="relative rounded-2xl overflow-hidden border-2 border-brand-deep shadow-pop bg-brand-deep aspect-[4/3]">
                     <Image
                       src={svc.image}
                       alt={svc.imageAlt || svc.title}
@@ -187,8 +187,7 @@ export default function ServicesPage() {
                   </ul>
                   <button
                     onClick={openBooking}
-                    className="group inline-flex items-center gap-2 font-body font-bold text-[0.78rem] tracking-[0.12em] uppercase text-white px-8 py-4 rounded-full transition-all hover:opacity-90"
-                    style={{ background: "#154734" }}
+                    className="group inline-flex items-center gap-2 font-body font-bold text-[0.78rem] tracking-[0.12em] uppercase btn-pop px-8 py-4 rounded-full"
                   >
                     {svc.cta}
                     <ArrowIcon className="group-hover:translate-x-1 transition-transform" />
@@ -200,17 +199,17 @@ export default function ServicesPage() {
         ))}
 
         {/* ── What's In Our Formula ── */}
-        <section className="py-[clamp(64px,8vw,100px)]" style={{ background: "#154734" }}>
+        <section className="py-[clamp(64px,8vw,100px)] bg-brand-green">
           <div className="max-w-[1920px] mx-auto px-[clamp(20px,4vw,48px)]">
             <FadeIn className="text-center mb-12">
-              <p className="font-body font-bold text-[0.72rem] tracking-[0.25em] uppercase mb-3" style={{ color: "#EFDF00" }}>
+              <p className="eyebrow-pill mb-5">
                 Ingredient Transparency
               </p>
               <h2 className="font-display text-[clamp(34px,5vw,72px)] leading-[1.05] text-white mb-4">
                 What's In Our Formula
               </h2>
               <div className="h-[2px] w-16 mx-auto mb-5" style={{ background: "#FA4616" }} />
-              <p className="font-body text-white/75 text-[1rem] max-w-xl mx-auto leading-relaxed">
+              <p className="font-body font-bold text-white text-[1.2rem] max-w-xl mx-auto leading-relaxed">
                 No synthetic pyrethroids. No organophosphates. No harsh chemicals. Just botanicals.
               </p>
             </FadeIn>
@@ -219,8 +218,7 @@ export default function ServicesPage() {
               {INGREDIENTS.map((ing, i) => (
                 <FadeIn key={ing} delay={i * 0.06}>
                   <div
-                    className="rounded-xl px-4 py-4 text-center font-body font-semibold text-[0.85rem] text-white"
-                    style={{ background: "rgba(255,255,255,0.08)", border: "1px solid rgba(255,255,255,0.14)" }}
+                    className="rounded-xl px-4 py-4 text-center font-body font-bold text-[0.85rem] text-brand-deep bg-brand-cream border-2 border-brand-deep shadow-pop"
                   >
                     {ing}
                   </div>
@@ -228,8 +226,7 @@ export default function ServicesPage() {
               ))}
               <FadeIn delay={INGREDIENTS.length * 0.06}>
                 <div
-                  className="rounded-xl px-4 py-4 text-center font-body font-bold text-[0.75rem] tracking-widest uppercase"
-                  style={{ background: "rgba(250,70,22,0.15)", border: "1px solid rgba(250,70,22,0.3)", color: "#FA4616" }}
+                  className="rounded-xl px-4 py-4 text-center font-body font-bold text-[0.75rem] tracking-widest uppercase text-brand-deep bg-brand-yellow border-2 border-brand-deep shadow-pop"
                 >
                   100% Plant-Based
                 </div>
@@ -255,8 +252,7 @@ export default function ServicesPage() {
               {PESTS_WE_TREAT.map((pest, i) => (
                 <FadeIn key={pest.name} delay={i * 0.07}>
                   <div
-                    className="rounded-2xl p-6 text-center flex flex-col items-center"
-                    style={{ background: "#fff", border: "1px solid rgba(21,71,52,0.1)", boxShadow: "0 2px 20px rgba(0,0,0,0.05)" }}
+                    className="rounded-2xl p-6 text-center flex flex-col items-center bg-white border-2 border-brand-deep shadow-pop"
                   >
                     <div className="w-16 h-16 mb-3 flex items-center justify-center">
                       {pest.SVG ? (
@@ -275,41 +271,27 @@ export default function ServicesPage() {
         </section>
 
         {/* ── CTA ── */}
-        <section className="relative py-[clamp(64px,8vw,100px)] overflow-hidden">
-          {/* Background image */}
-          <Image
-            src="/assets/bottom-bar-petprevention.JPG"
-            alt="Family-safe pet-friendly pest prevention by Buzz Off natural pest control"
-            fill
-            className="object-cover object-center"
-          />
-          {/* Green overlay */}
-          <div
-            className="absolute inset-0"
-            style={{ background: "linear-gradient(135deg, rgba(21,71,52,0.88), rgba(0,177,64,0.72))" }}
-          />
+        <section className="relative py-[clamp(64px,8vw,100px)] bg-brand-green">
           <div className="relative z-10 max-w-[700px] mx-auto px-[clamp(20px,4vw,48px)] text-center">
             <FadeIn>
               <h2 className="font-display text-[clamp(36px,4.8vw,72px)] leading-[1.05] text-white mb-4">
                 Ready to Live<br />
-                <span style={{ color: "#EFDF00" }}>Outside Again?</span>
+                <span className="text-brand-yellow pop-text">Outside Again?</span>
               </h2>
-              <p className="font-body text-white/75 text-[1rem] mb-8 leading-relaxed">
+              <p className="font-body font-bold text-white text-[1.2rem] mb-8 leading-relaxed">
                 Book your first service in minutes. No contracts. No harsh chemicals. Just safer pest control for your family.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <button
                   onClick={openBooking}
-                  className="group inline-flex items-center justify-center gap-2 font-body font-bold text-[0.78rem] tracking-[0.12em] uppercase text-white px-10 py-4 rounded-full transition-all hover:opacity-90"
-                  style={{ background: "#FA4616" }}
+                  className="group inline-flex items-center justify-center gap-2 font-body font-bold text-[0.78rem] tracking-[0.12em] uppercase btn-pop px-10 py-4 rounded-full"
                 >
                   Book Your First Service
                   <ArrowIcon className="group-hover:translate-x-1 transition-transform" />
                 </button>
                 <Link
                   href="/contact"
-                  className="inline-flex items-center justify-center gap-2 font-body font-bold text-[0.78rem] tracking-[0.12em] uppercase px-10 py-4 rounded-full transition-all hover:bg-white/10"
-                  style={{ border: "2px solid rgba(255,255,255,0.3)", color: "white" }}
+                  className="inline-flex items-center justify-center gap-2 font-body font-bold text-[0.78rem] tracking-[0.12em] uppercase px-10 py-4 rounded-full btn-pop-white"
                 >
                   Call the Team
                 </Link>

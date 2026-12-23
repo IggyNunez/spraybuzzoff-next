@@ -42,7 +42,7 @@ export function FAQ() {
         </div>
 
         {/* Accordion */}
-        <div className="divide-y divide-brand-deep/10 border-t border-b border-brand-deep/10">
+        <div className="divide-y divide-brand-deep/15 bg-white rounded-2xl border-2 border-brand-deep shadow-pop-lg px-4 md:px-8 py-2">
           {FAQS.map((faq, i) => {
             const isOpen = openIndex === i;
             return (

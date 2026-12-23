@@ -13,7 +13,7 @@ const EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
 /**
  * The hero clip is only 5.4s long, so looping it back to back felt frantic.
- * It now plays once, rests on its last frame, dips to dark, and starts over.
+ * It now plays once, rests on its last frame, dips to green, and starts over.
  * The final ~0.4s of the file is never shown, same as before.
  */
 const CLIP_END_S = 5;
@@ -63,7 +63,7 @@ export function Hero() {
       );
     };
 
-    // The still frame only covers the wait for the video; after that the loop dips to dark as before.
+    // The still frame only covers the wait for the video; after that the loop dips to green between plays.
     const hidePoster = () => posterRef.current?.style.setProperty("display", "none");
     video.addEventListener("playing", hidePoster, { once: true });
     // Start the video after the page has loaded, so it never competes with the first paint.
@@ -84,11 +84,13 @@ export function Hero() {
   return (
     <section
       ref={sectionRef}
-      className="relative min-h-[70svh] md:h-[100svh] overflow-hidden bg-brand-deeper"
+      className="relative min-h-[70svh] md:h-[100svh] overflow-hidden bg-brand-green"
     >
-      {/* Video Background */}
+      {/* Video Background. The clip ends with the truck left of center, behind the
+          copy, so on computers the footage sits 24% to the right. The overlay is
+          solid over the strip that leaves. */}
       <motion.div
-        className="absolute inset-0 w-full h-[120%] z-0"
+        className="absolute inset-0 lg:left-[24%] w-full h-[120%] z-0"
         style={{ y: videoY }}
       >
         {/* First frame as a plain image: phones paint it at once (it is the Largest Contentful Paint) instead of waiting for the video. */}
@@ -127,10 +129,9 @@ export function Hero() {
         <HeroTitle
           variant="home"
           lines={[
-            <>Pest Control for</>,
-            // nowrap keeps "Non-Toxic" whole; on phones it split at the hyphen.
-            <span key="accent">
-              the <span className="whitespace-nowrap">Non-Toxic</span> Era.
+            <>Yes, it&rsquo;s natural.</>,
+            <span key="accent" className={HERO_TYPE.accent}>
+              Yes, it works.
             </span>,
           ]}
           delay={0.2}
@@ -147,7 +148,7 @@ export function Hero() {
         </motion.p>
 
         <motion.p
-          className={`${HERO_TYPE.body} mb-8`}
+          className="font-body font-bold text-[1.05rem] lg:text-[1.2rem] leading-relaxed text-white [text-shadow:-1px_1px_0_var(--color-brand-deep)] [text-wrap:balance] md:whitespace-nowrap mb-8"
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.75, ease: EASE }}
@@ -156,7 +157,7 @@ export function Hero() {
         </motion.p>
 
         <motion.div
-          className="flex flex-col sm:flex-row gap-3 md:gap-4"
+          className="flex flex-col sm:flex-row gap-4"
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.9, ease: EASE }}
