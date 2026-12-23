@@ -29,6 +29,15 @@ export const EMAIL = {
  * service-area pest-control business with no public street address,
  * so streetAddress is left empty (the audit handles a blank street).
  */
+/**
+ * Google Business Profile ids for the monthly digest (not secrets).
+ * Find them with a GBP_MODE=locations run of the Monthly SEO Digest workflow.
+ */
+export const GBP = {
+  account: "",
+  location: "",
+};
+
 export const NAP = {
   name: "Buzz Off",
   nameShort: "Buzz Off",
