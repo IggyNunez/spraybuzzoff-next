@@ -13,7 +13,7 @@ const EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
 /**
  * The hero clip is only 5.4s long, so looping it back to back felt frantic.
- * It now plays once, rests on its last frame, dips to dark, and starts over.
+ * It now plays once, rests on its last frame, dips to green, and starts over.
  * The final ~0.4s of the file is never shown, same as before.
  */
 const CLIP_END_S = 5;
@@ -63,7 +63,7 @@ export function Hero() {
       );
     };
 
-    // The still frame only covers the wait for the video; after that the loop dips to dark as before.
+    // The still frame only covers the wait for the video; after that the loop dips to green between plays.
     const hidePoster = () => posterRef.current?.style.setProperty("display", "none");
     video.addEventListener("playing", hidePoster, { once: true });
     // Start the video after the page has loaded, so it never competes with the first paint.
@@ -84,11 +84,13 @@ export function Hero() {
   return (
     <section
       ref={sectionRef}
-      className="relative min-h-[70svh] md:h-[100svh] overflow-hidden bg-brand-deeper"
+      className="relative min-h-[70svh] md:h-[100svh] overflow-hidden bg-brand-green"
     >
-      {/* Video Background */}
+      {/* Video Background. The clip ends with the truck left of center, behind the
+          copy, so on computers the footage sits 24% to the right. The overlay is
+          solid over the strip that leaves. */}
       <motion.div
-        className="absolute inset-0 w-full h-[120%] z-0"
+        className="absolute inset-0 lg:left-[24%] w-full h-[120%] z-0"
         style={{ y: videoY }}
       >
         {/* First frame as a plain image: phones paint it at once (it is the Largest Contentful Paint) instead of waiting for the video. */}

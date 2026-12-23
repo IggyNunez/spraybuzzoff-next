@@ -58,7 +58,7 @@ export function HeroOverlay({ variant = "photo" }: { variant?: "video" | "photo"
           className="absolute inset-0 z-[1]"
           style={{
             background:
-              "linear-gradient(90deg, rgba(0,166,62,0.92) 0%, rgba(0,160,60,0.9) max(54%, 860px), rgba(0,166,62,0.1) max(84%, 1240px))",
+              "linear-gradient(90deg, rgb(0,166,62) 25%, rgba(0,160,60,0.9) max(50%, 780px), rgba(0,166,62,0.05) max(70%, 1040px))",
           }}
         />
       </>
