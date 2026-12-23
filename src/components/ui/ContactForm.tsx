@@ -107,8 +107,7 @@ export function ContactForm() {
         </p>
         <button
           onClick={openBooking}
-          className="group inline-flex items-center justify-center gap-2 font-body font-bold text-[0.82rem] tracking-[0.12em] uppercase text-brand-deep px-8 py-3.5 rounded-full transition-colors duration-200 hover:opacity-90"
-          style={{ background: "#FA4616" }}
+          className="group inline-flex items-center justify-center gap-2 font-body font-bold text-[0.82rem] tracking-[0.12em] uppercase btn-pop px-8 py-3.5 rounded-full"
         >
           Pick Your Date &amp; Time
           <ArrowIcon className="group-hover:translate-x-1 transition-transform" />

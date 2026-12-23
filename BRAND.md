@@ -108,7 +108,10 @@ hand-written offset:
 
 Pair with `border-2 border-brand-deep`. Do not mix with soft, blurred card shadows.
 
-**Bright green sections** (Subscriptions, the homepage form): flat `brand-green` field, cream cards,
+Shared classes in `globals.css`: `btn-pop` (yellow), `btn-pop-white`, `eyebrow-pill` (small labels on green)
+and `pop-text` (yellow display type on green).
+
+**Bright green sections** (owners note, Subscriptions, forms, inner page heroes and closing sections; the footer stays deep green): flat `brand-green` field, cream cards,
 deep green outline and shadow. `#00A63E` is the client's digital green; `#00B140` was the print match.
 White on it is only readable large or bold (19px+), so small copy goes on a cream card.
 

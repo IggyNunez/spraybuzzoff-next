@@ -246,6 +246,38 @@ p, blockquote {
   border: 1px solid rgba(255, 255, 255, 0.2);
 }
 
+/* ── Pop style (client's Clicki page) ── shared so buttons and eyebrows cannot drift */
+@layer components {
+  .btn-pop,
+  .btn-pop-white {
+    color: var(--color-brand-deep);
+    border: 2px solid var(--color-brand-deep);
+    box-shadow: var(--shadow-pop);
+    transition: background-color 0.2s;
+  }
+  .btn-pop { background: var(--color-brand-yellow); }
+  .btn-pop:hover { background: var(--color-gold-400); }
+  .btn-pop-white { background: #fff; }
+  .btn-pop-white:hover { background: var(--color-brand-cream); }
+  /* Yellow or white display type on bright green, like the Clicki headline. */
+  .pop-text { text-shadow: -0.04em 0.05em 0 var(--color-brand-deep); }
+  /* Small caps labels on bright green, where small text is not readable by itself. */
+  .eyebrow-pill {
+    display: inline-block;
+    padding: 0.4rem 1rem;
+    border: 2px solid var(--color-brand-deep);
+    border-radius: 999px;
+    background: var(--color-brand-cream);
+    box-shadow: var(--shadow-pop-sm);
+    color: var(--color-brand-deep);
+    font-family: var(--font-body);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+}
+
 /* ── Rounded Section Cards ── */
 /* Body is full-width cream, sections are inset rounded cards */
 .section-card {

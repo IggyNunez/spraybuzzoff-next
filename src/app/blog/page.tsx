@@ -20,15 +20,15 @@ export default function BlogIndex() {
       <Nav />
       <main className="w-full min-w-full">
         {/* Hero */}
-        <section className="section-card mt-2 bg-brand-deep text-white">
+        <section className="section-card mt-2 bg-brand-green text-white">
           <div className="max-w-[1200px] mx-auto px-[clamp(20px,4vw,64px)] pt-[200px] pb-20">
-            <p className="font-body text-[0.8rem] tracking-[0.2em] uppercase text-brand-yellow mb-3">
+            <p className="eyebrow-pill mb-5">
               Pest Control Advice
             </p>
             <h1 className="font-display text-[clamp(40px,6vw,80px)] leading-[1.05] mb-6">
               The Spray Buzz Off Blog
             </h1>
-            <p className="max-w-[640px] text-[clamp(16px,1.4vw,19px)] leading-[1.55] text-white/85">
+            <p className="max-w-[640px] text-[19px] leading-[1.55] font-bold text-white">
               Practical pest control tips and local guides for Inland Empire and San Gabriel Valley homeowners.
               Seasonal advice, treatment timing, and what to watch for in your yard.
             </p>
@@ -42,7 +42,7 @@ export default function BlogIndex() {
               {BLOG_POSTS.map((post) => (
                 <article
                   key={post.slug}
-                  className="bg-white rounded-2xl p-8 flex flex-col border border-brand-deep/10 hover:border-brand-deep/30 transition-colors"
+                  className="bg-white rounded-2xl p-8 flex flex-col border-2 border-brand-deep shadow-pop"
                 >
                   {post.city && (
                     <p className="font-body text-[0.72rem] tracking-[0.18em] uppercase text-brand-deep mb-2">

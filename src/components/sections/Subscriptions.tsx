@@ -41,7 +41,7 @@ export function Subscriptions() {
         {/* Header */}
         <div className="text-center mb-14 max-w-[760px] mx-auto">
           <motion.p
-            className="inline-block font-body text-[0.75rem] font-bold tracking-[0.14em] uppercase text-brand-deep bg-brand-cream border-2 border-brand-deep shadow-pop-sm rounded-full px-4 py-1.5 mb-5"
+            className="eyebrow-pill mb-5"
             initial={{ opacity: 0, y: 10 }}
             animate={isInView ? { opacity: 1, y: 0 } : {}}
           >

@@ -13,7 +13,7 @@ import { LeafDecor } from "@/components/ui/LeafDecor";
  */
 export function BrandStory() {
   return (
-    <section id="about" className="relative scroll-mt-24 bg-brand-deeper py-20 xl:py-[120px] overflow-hidden">
+    <section id="about" className="relative scroll-mt-24 bg-brand-green py-20 xl:py-[120px] overflow-hidden">
       <LeafDecor variant="branch" top="0" size={260} opacity={0.12} />
 
       <motion.div
@@ -23,11 +23,11 @@ export function BrandStory() {
         viewport={{ once: true, margin: "-80px" }}
         transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
       >
-        <div className="relative grid max-w-[640px] mx-auto xl:max-w-none xl:grid-cols-[600px_1fr] rounded-[28px] shadow-[0_40px_80px_rgba(0,0,0,0.38)]">
+        <div className="relative grid max-w-[640px] mx-auto xl:max-w-none xl:grid-cols-[600px_1fr] rounded-[30px] border-2 border-brand-deep shadow-pop-lg">
           {/* ZERO sticker: top right of the card on phones, on the photo/text seam from 1280px up */}
           <div
             aria-hidden
-            className="absolute z-10 -top-8 right-4 xl:right-auto xl:left-[600px] xl:-translate-x-1/2 xl:-top-10 w-[104px] h-[104px] xl:w-[136px] xl:h-[136px] rounded-full bg-brand-yellow border-4 border-brand-deeper shadow-[0_10px_24px_rgba(0,0,0,0.3)] flex items-center justify-center -rotate-[8deg]"
+            className="absolute z-10 -top-8 right-4 xl:right-auto xl:left-[600px] xl:-translate-x-1/2 xl:-top-10 w-[104px] h-[104px] xl:w-[136px] xl:h-[136px] rounded-full bg-brand-yellow border-4 border-brand-deep shadow-pop flex items-center justify-center -rotate-[8deg]"
           >
             <div className="absolute inset-[7px] rounded-full border-2 border-dashed border-brand-deep/40" />
             <div className="text-center leading-none text-brand-deep">

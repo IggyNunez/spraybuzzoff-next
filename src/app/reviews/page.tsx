@@ -224,39 +224,27 @@ export default function ReviewsPage() {
         </section>
 
         {/* ── CTA ── */}
-        <section className="relative py-[clamp(64px,8vw,100px)] overflow-hidden">
-          <Image
-            src="/assets/bottom-bar-petprevention.JPG"
-            alt="Buzz Off family-safe pest control trusted by hundreds of families"
-            fill
-            className="object-cover object-center"
-          />
-          <div
-            className="absolute inset-0"
-            style={{ background: "linear-gradient(135deg, rgba(21,71,52,0.88), rgba(0,166,62,0.72))" }}
-          />
+        <section className="relative py-[clamp(64px,8vw,100px)] bg-brand-green">
           <div className="relative z-10 max-w-[700px] mx-auto px-[clamp(20px,4vw,48px)] text-center">
             <FadeIn>
               <h2 className="font-display text-[clamp(36px,4.8vw,72px)] leading-[1.05] text-white mb-4">
                 Join the<br />
-                <span style={{ color: "#EFDF00" }}>Buzz Off Family.</span>
+                <span className="text-brand-yellow pop-text">Buzz Off Family.</span>
               </h2>
-              <p className="font-body text-white/75 text-[1rem] mb-8 leading-relaxed">
+              <p className="font-body font-bold text-white text-[1.2rem] mb-8 leading-relaxed">
                 See why families across the Inland Empire and San Gabriel Valley are making the switch to plant-based pest control.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <button
                   onClick={openBooking}
-                  className="group inline-flex items-center justify-center gap-2 font-body font-bold text-[0.78rem] tracking-[0.12em] uppercase text-white px-10 py-4 rounded-full transition-all hover:opacity-90"
-                  style={{ background: "#FA4616" }}
+                  className="group inline-flex items-center justify-center gap-2 font-body font-bold text-[0.78rem] tracking-[0.12em] uppercase btn-pop px-10 py-4 rounded-full"
                 >
                   Book Your First Service
                   <ArrowIcon className="group-hover:translate-x-1 transition-transform" />
                 </button>
                 <Link
                   href="/contact"
-                  className="inline-flex items-center justify-center gap-2 font-body font-bold text-[0.78rem] tracking-[0.12em] uppercase px-10 py-4 rounded-full transition-all hover:bg-white/10"
-                  style={{ border: "2px solid rgba(255,255,255,0.3)", color: "white" }}
+                  className="inline-flex items-center justify-center gap-2 font-body font-bold text-[0.78rem] tracking-[0.12em] uppercase px-10 py-4 rounded-full btn-pop-white"
                 >
                   Call the Team
                 </Link>

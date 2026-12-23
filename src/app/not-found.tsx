@@ -18,7 +18,7 @@ export default function NotFound() {
       <Nav />
       <main className="w-full min-w-full">
         {/* Hero */}
-        <section className="section-card mt-2 relative overflow-hidden bg-brand-deep text-white">
+        <section className="section-card mt-2 relative overflow-hidden bg-brand-green text-white">
           {/* Decorative botanical leaves */}
           <div aria-hidden className="pointer-events-none absolute -top-10 -left-10 w-[320px] opacity-25 rotate-[-12deg]">
             <Image
@@ -52,21 +52,21 @@ export default function NotFound() {
             {/* Big 404 */}
             <p
               aria-hidden
-              className="font-display leading-[0.85] text-[clamp(140px,22vw,280px)] text-brand-yellow drop-shadow-[0_6px_30px_rgba(0,0,0,0.25)]"
+              className="font-display leading-[0.85] text-[clamp(140px,22vw,280px)] text-brand-yellow pop-text"
             >
               404
             </p>
 
-            <p className="font-body text-[0.8rem] tracking-[0.25em] uppercase text-brand-yellow mt-2 mb-4">
+            <p className="eyebrow-pill mt-4 mb-6">
               No Bugs Found · No Page Either
             </p>
 
             <h1 className="font-display text-[clamp(36px,5.2vw,72px)] leading-[1.05] mb-6 [text-wrap:balance]">
               Looks like this one<br />
-              <span className="text-brand-yellow">flew off somewhere.</span>
+              <span className="text-brand-yellow pop-text">flew off somewhere.</span>
             </h1>
 
-            <p className="max-w-[620px] mx-auto text-[clamp(16px,1.3vw,18px)] leading-[1.6] text-white/85 mb-10">
+            <p className="max-w-[620px] mx-auto text-[19px] leading-[1.6] font-bold text-white mb-10">
               The page you're looking for doesn't exist - but our 100% plant-based pest control still does.
               Head back home, or find the Buzz Off service closest to you.
             </p>
@@ -74,13 +74,13 @@ export default function NotFound() {
             <div className="flex flex-wrap gap-3 justify-center">
               <Link
                 href="/"
-                className="bg-brand-yellow text-brand-deep hover:bg-[#E5B450] px-8 py-4 rounded-full font-body font-extrabold text-sm tracking-[0.1em] uppercase transition-colors"
+                className="btn-pop px-8 py-4 rounded-full font-body font-extrabold text-sm tracking-[0.1em] uppercase transition-colors"
               >
                 Back to Home
               </Link>
               <Link
                 href="/pest-control"
-                className="px-8 py-4 rounded-full font-body font-extrabold text-sm tracking-[0.1em] uppercase border-2 border-white/40 hover:bg-white/10 transition-colors"
+                className="px-8 py-4 rounded-full font-body font-extrabold text-sm tracking-[0.1em] uppercase btn-pop-white"
               >
                 View Service Areas
               </Link>

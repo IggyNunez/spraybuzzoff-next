@@ -112,7 +112,7 @@ export function Nav() {
               background: "#154734",
               borderRadius: 9999,
               padding: "3px",
-              boxShadow: "0 4px 24px rgba(0,0,0,0.12)",
+              boxShadow: "var(--shadow-pop)",
             }}
           >
             <motion.div
@@ -218,7 +218,7 @@ export function Nav() {
             background: "#154734",
             borderRadius: 9999,
             padding: "3px",
-            boxShadow: "0 4px 18px rgba(0,0,0,0.12)",
+            boxShadow: "var(--shadow-pop)",
           }}
         >
           <motion.div
@@ -303,7 +303,7 @@ export function Nav() {
                 background: "#154734",
                 clipPath: CARD_CLIP,
                 padding: "3px",
-                boxShadow: "0 8px 40px rgba(0,0,0,0.15)",
+                boxShadow: "var(--shadow-pop)",
               }}
               initial={{ x: "110%", opacity: 0 }}
               animate={{ x: 0, opacity: 1 }}

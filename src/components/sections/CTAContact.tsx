@@ -20,7 +20,7 @@ export function CTAContact() {
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.7 }}
         >
-          <p className="inline-block font-body text-[0.75rem] font-bold tracking-[0.14em] uppercase text-brand-deep bg-brand-cream border-2 border-brand-deep shadow-pop-sm rounded-full px-4 py-1.5 mb-5">
+          <p className="eyebrow-pill mb-5">
             Get Started
           </p>
           <h2 className="font-display text-[clamp(2rem,4vw,3rem)] leading-[1.1] text-white mb-6">
