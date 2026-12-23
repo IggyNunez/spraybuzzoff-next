@@ -20,7 +20,7 @@ All tokens live in `src/app/globals.css` under `@theme {}`. Use the token classe
 
 | Token | Hex | Pantone | Role |
 |---|---|---|---|
-| `brand-green` | `#00B140` | 354 C* | **Lead brand field.** Hero, city marquee, dividers, accents |
+| `brand-green` | `#00A63E` | 354 C* | **Lead brand field.** Hero, city marquee, dividers, accents |
 | `brand-deep` | `#154734` | 3435 C | **Contrast.** Headings, text and borders on light, content-heavy dark sections, footer |
 | `brand-yellow` | `#EFDF00` | 3965 C | **Energy.** Primary CTA pills, highlight text on green, ticker strip |
 | `brand-orange` | `#FA4616` | 172 C | **Punch.** Badges ("Most popular"), stars, thin accent bars |
@@ -29,7 +29,7 @@ All tokens live in `src/app/globals.css` under `@theme {}`. Use the token classe
 
 \* 354 C is a proposed match. Confirm against a physical swatch.
 
-Derived shades (hover and tints only): `brand-green-dark` `#009A38`, `brand-deeper` `#0F3224`,
+Derived shades (hover and tints only): `brand-green-dark` `#008F35`, `brand-deeper` `#0F3224`,
 `brand-orange-dark` `#DA3D13`, `brand-light-green` `#E0F6E8`. The `green-*`, `gold-*` (yellow)
 and `red-*` (orange) scales map onto the same palette for older components.
 
@@ -95,18 +95,22 @@ Caprasimo as the closest licensed match. The Open Font License covers commercial
 
 ### Pop shadow
 
-From the client's Clicki referral page and Dec 21, 2026 addendum, confirmed on the Dec 23 call: a 2px
-`brand-deep` outline and a hard shadow with no blur. **Always right and down**, so the whole site has
-one light source. Never hand-write an offset, use the tokens:
+Copied from the client's Clicki page (Dec 23, 2026 call): a 2px `brand-deep` outline and a hard shadow
+with no blur. **Always left and down**, like the Clicki form, so the whole site has one light source.
+His Dec 21 PDF says "right"; the live Clicki form and the call win. Use the tokens, never a
+hand-written offset:
 
 | Token | Offset | Use |
 |---|---|---|
-| `shadow-pop` | 4px 5px | Yellow buttons, service, step and review cards |
-| `shadow-pop-sm` | 2px 3px | Nav "Book Now" |
-| `shadow-pop-lg` | 6px 8px | Featured panels: comparison tables, contact page form |
-| `shadow-pop-on-dark` | 6px 8px, 354 C green | Cards on deep green, where a deep green shadow disappears |
+| `shadow-pop` | -4px 5px | Yellow buttons, service, step, review and subscription cards |
+| `shadow-pop-sm` | -2px 3px | Nav "Book Now", eyebrow pills |
+| `shadow-pop-lg` | -9px 10px | Featured panels: forms, comparison tables |
 
 Pair with `border-2 border-brand-deep`. Do not mix with soft, blurred card shadows.
+
+**Bright green sections** (Subscriptions, the homepage form): flat `brand-green` field, cream cards,
+deep green outline and shadow. `#00A63E` is the client's digital green; `#00B140` was the print match.
+White on it is only readable large or bold (19px+), so small copy goes on a cream card.
 
 ### Section patterns
 

@@ -30,7 +30,7 @@ export function Subscriptions() {
   return (
     <section
       id="subscriptions"
-      className="relative py-24 md:py-32 bg-brand-deeper text-white overflow-hidden"
+      className="relative py-24 md:py-32 bg-brand-green text-white overflow-hidden"
       ref={ref}
     >
       {/* Old links pointed at /#plans. Keep them landing here. */}
@@ -41,7 +41,7 @@ export function Subscriptions() {
         {/* Header */}
         <div className="text-center mb-14 max-w-[760px] mx-auto">
           <motion.p
-            className="font-body text-[0.72rem] font-bold tracking-[0.25em] uppercase text-brand-yellow mb-4"
+            className="inline-block font-body text-[0.75rem] font-bold tracking-[0.14em] uppercase text-brand-deep bg-brand-cream border-2 border-brand-deep shadow-pop-sm rounded-full px-4 py-1.5 mb-5"
             initial={{ opacity: 0, y: 10 }}
             animate={isInView ? { opacity: 1, y: 0 } : {}}
           >
@@ -56,7 +56,7 @@ export function Subscriptions() {
             Protection Built for Your Family
           </motion.h2>
           <motion.p
-            className="font-body text-[1.02rem] leading-relaxed text-white/85 mb-7"
+            className="font-body text-[1.2rem] font-bold leading-relaxed text-white mb-7"
             initial={{ opacity: 0 }}
             animate={isInView ? { opacity: 1 } : {}}
             transition={{ delay: 0.2 }}
@@ -65,7 +65,7 @@ export function Subscriptions() {
             schedule that fits your home.
           </motion.p>
           <motion.p
-            className="inline-block font-body text-[1rem] md:text-[1.1rem] font-bold text-brand-deep bg-brand-yellow rounded-full px-7 py-3"
+            className="inline-block font-body text-[1rem] md:text-[1.1rem] font-bold text-brand-deep bg-brand-yellow border-2 border-brand-deep shadow-pop rounded-full px-7 py-3"
             initial={{ opacity: 0, scale: 0.95 }}
             animate={isInView ? { opacity: 1, scale: 1 } : {}}
             transition={{ delay: 0.3 }}
@@ -94,7 +94,7 @@ export function Subscriptions() {
 
         {/* The Plus difference */}
         <motion.div
-          className="mt-8 rounded-2xl bg-brand-yellow text-brand-deep px-6 py-6 md:px-8 flex flex-col md:flex-row md:items-center gap-3 md:gap-8"
+          className="mt-8 rounded-2xl bg-brand-yellow text-brand-deep border-2 border-brand-deep shadow-pop px-6 py-6 md:px-8 flex flex-col md:flex-row md:items-center gap-3 md:gap-8"
           initial={{ opacity: 0, y: 20 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ delay: 0.7, duration: 0.6, ease: EASE }}
@@ -117,7 +117,7 @@ export function Subscriptions() {
           animate={isInView ? { opacity: 1 } : {}}
           transition={{ delay: 0.8 }}
         >
-          <p className="font-body text-[0.82rem] leading-relaxed text-white/70 max-w-[680px] mx-auto mb-8">
+          <p className="font-body text-[0.85rem] leading-relaxed text-brand-deep bg-brand-cream border-2 border-brand-deep rounded-2xl px-6 py-4 max-w-[680px] mx-auto mb-8">
             Home and Home Plus: choose monthly or every-2-months visits. Mosquito and Bundles:
             monthly. Billing matches visit frequency. Commercial properties quoted separately.
           </p>
@@ -128,7 +128,7 @@ export function Subscriptions() {
             <a
               href="tel:9098988955"
               onClick={() => trackContact()}
-              className="inline-flex items-center justify-center font-body text-[13px] font-bold tracking-[0.12em] uppercase text-white bg-brand-green border-2 border-brand-green hover:bg-brand-green-dark hover:border-brand-green-dark px-10 py-4 rounded-full transition-colors duration-200"
+              className="inline-flex items-center justify-center font-body text-[13px] font-bold tracking-[0.12em] uppercase text-brand-deep bg-white border-2 border-brand-deep shadow-pop hover:bg-brand-cream px-10 py-4 rounded-full transition-colors duration-200"
             >
               Call the Team 909.898.8955
             </a>
@@ -152,13 +152,7 @@ function SubscriptionCard({
 }) {
   return (
     <motion.article
-      className={`relative flex flex-col rounded-2xl bg-brand-cream text-brand-dark ${
-        sub.popular
-          ? "border-[3px] border-brand-orange shadow-pop-on-dark"
-          : sub.plus
-            ? "border-[3px] border-brand-yellow shadow-pop-on-dark"
-            : "border-[3px] border-transparent shadow-pop-on-dark"
-      } ${className}`}
+      className={`relative flex flex-col rounded-2xl bg-brand-cream text-brand-dark border-2 border-brand-deep shadow-pop ${className}`}
       initial={{ opacity: 0, y: 40 }}
       animate={isInView ? { opacity: 1, y: 0 } : {}}
       transition={{ delay: 0.2 + index * 0.1, duration: 0.6, ease: EASE }}

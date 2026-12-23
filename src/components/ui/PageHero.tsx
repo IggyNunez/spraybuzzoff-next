@@ -27,7 +27,7 @@ export const HERO_TYPE = {
   // An exception to the title caps rule, so normal-case must be important to
   // beat the h1.font-display rule in globals.css.
   homeTitle:
-    "font-display normal-case! text-[clamp(34px,6.6vw,84px)] leading-[1.02] text-white mb-4 [text-shadow:0.04em_0.05em_0_var(--color-brand-deep)]",
+    "font-display normal-case! text-[clamp(34px,6.6vw,84px)] leading-[1.02] text-white mb-4 [text-shadow:-0.04em_0.05em_0_var(--color-brand-deep)]",
   // Tagline in the brand display face, upright. Caprasimo has no italic and
   // a single weight, so never add italic or bold here.
   tagline:
@@ -63,7 +63,7 @@ export function HeroOverlay({ variant = "photo" }: { variant?: "video" | "photo"
     <div
       aria-hidden
       className="absolute inset-0 z-[1]"
-      style={{ background: "linear-gradient(135deg, rgba(21,71,52,0.88) 0%, rgba(0,177,64,0.72) 100%)" }}
+      style={{ background: "linear-gradient(135deg, rgba(21,71,52,0.88) 0%, rgba(0,166,62,0.72) 100%)" }}
     />
   );
 }

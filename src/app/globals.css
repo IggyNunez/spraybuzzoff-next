@@ -3,8 +3,8 @@
 @theme {
   /* Brand Colors - Buzz Off Visual Identity Direction (Oct 2026).
      Pantone references in comments. 354 C is a proposed match pending a physical swatch. */
-  --color-brand-green: #00B140;       /* PANTONE 354 C - lead brand field: hero, marquees, accents */
-  --color-brand-green-dark: #009A38;  /* 354 C shaded - hover on bright green */
+  --color-brand-green: #00A63E;       /* Client digital green, Dec 2026 (print: PANTONE 354 C) - lead brand field: hero, marquees, accents */
+  --color-brand-green-dark: #008F35;  /* 354 C shaded - hover on bright green */
   --color-brand-deep: #154734;        /* PANTONE 3435 C - contrast: headings, text, borders, dark sections */
   --color-brand-deeper: #0F3224;      /* 3435 C shaded - hover on deep green, deepest sections */
   --color-brand-yellow: #EFDF00;      /* PANTONE 3965 C - energy: primary CTA pills, highlights on dark */
@@ -17,9 +17,9 @@
   /* Green scale (354 C tints, 3435 C at the dark end) */
   --color-green-900: #0F3224;
   --color-green-800: #154734;
-  --color-green-700: #009A38;
-  --color-green-600: #00B140;
-  --color-green-500: #00B140;
+  --color-green-700: #008F35;
+  --color-green-600: #00A63E;
+  --color-green-500: #00A63E;
   --color-green-400: #40C470;
   --color-green-300: #73D496;
   --color-green-200: #A6E4BC;
@@ -56,13 +56,11 @@
   --font-quote: var(--font-playfair), serif;         /* Playfair Display Italic - quotes only */
 
   /* Pop shadow: hard offset, no blur, from the client's Clicki page (Dec 2026).
-     Pair with border-2 border-brand-deep. Always right and down, so the whole site
-     has one light source (4px/5px and 6px/8px are the client's Dec 21 spec). */
-  --shadow-pop: 4px 5px 0 #154734;
-  --shadow-pop-sm: 2px 3px 0 #154734;
-  --shadow-pop-lg: 6px 8px 0 #154734;
-  /* For cards on deep green, where a deep green shadow disappears. */
-  --shadow-pop-on-dark: 6px 8px 0 #00B140;
+     Pair with border-2 border-brand-deep. Always left and down, like the client's
+     Clicki form, so the whole site has one light source. */
+  --shadow-pop: -4px 5px 0 #154734;
+  --shadow-pop-sm: -2px 3px 0 #154734;
+  --shadow-pop-lg: -9px 10px 0 #154734;
 
   /* Keep legacy aliases */
   --font-candal: var(--font-caprasimo), Georgia, serif;

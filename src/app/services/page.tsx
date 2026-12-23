@@ -285,7 +285,7 @@ export default function ServicesPage() {
           {/* Green overlay */}
           <div
             className="absolute inset-0"
-            style={{ background: "linear-gradient(135deg, rgba(21,71,52,0.88), rgba(0,177,64,0.72))" }}
+            style={{ background: "linear-gradient(135deg, rgba(21,71,52,0.88), rgba(0,166,62,0.72))" }}
           />
           <div className="relative z-10 max-w-[700px] mx-auto px-[clamp(20px,4vw,48px)] text-center">
             <FadeIn>

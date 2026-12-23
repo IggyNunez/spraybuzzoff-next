@@ -90,7 +90,7 @@ export function ContactForm() {
   if (submitted) {
     return (
       <motion.div
-        className="bg-brand-cream border-2 border-brand-deep shadow-pop-on-dark rounded-[20px] p-6 sm:p-10 text-center"
+        className="bg-brand-cream border-2 border-brand-deep shadow-pop-lg rounded-[20px] p-6 sm:p-10 text-center"
         initial={{ opacity: 0, scale: 0.95 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ duration: 0.5 }}
@@ -121,7 +121,7 @@ export function ContactForm() {
   }
 
   return (
-    <div className="bg-brand-cream border-2 border-brand-deep shadow-pop-on-dark rounded-[20px] p-6 sm:p-10">
+    <div className="bg-brand-cream border-2 border-brand-deep shadow-pop-lg rounded-[20px] p-6 sm:p-10">
       <h3 className="font-display text-2xl text-brand-deep mb-6">
         Book Your First Service
       </h3>

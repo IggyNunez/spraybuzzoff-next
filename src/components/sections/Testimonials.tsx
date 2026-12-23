@@ -167,7 +167,7 @@ export function Testimonials() {
                     setCurrent(current - 1);
                   }
                 }}
-                className="cursor-grab active:cursor-grabbing pr-1.5 pb-2"
+                className="cursor-grab active:cursor-grabbing pl-1.5 pb-2"
               >
                 <ReviewCard t={reviews[current]} />
               </motion.div>
