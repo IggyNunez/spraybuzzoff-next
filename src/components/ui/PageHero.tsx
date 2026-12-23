@@ -49,13 +49,18 @@ export function HeroOverlay({ variant = "photo" }: { variant?: "video" | "photo"
   if (variant === "video") {
     return (
       <>
-        {/* 30%, down from 80% at the client's request (Oct 13): at 80% the whole
-            video went green. 30% keeps a brand-green cast while the house and
-            truck read in their own colors. The text-side gradient below is what
-            keeps the headline legible, so it is unchanged. */}
-        <div aria-hidden className="absolute inset-0 z-[1] bg-brand-green mix-blend-multiply opacity-30" />
-        <div aria-hidden className="absolute inset-0 z-[1] bg-gradient-to-r from-brand-deeper/70 via-brand-deep/25 to-transparent" />
-        <div aria-hidden className="absolute inset-0 z-[1] bg-gradient-to-b from-black/30 via-transparent to-black/50" />
+        {/* Bright green behind the copy, fading out so the house and truck keep
+            their own colors: in Oct the client asked us not to turn the whole
+            video green. The px floors keep the copy covered on narrow screens,
+            so phones get the green full width. */}
+        <div
+          aria-hidden
+          className="absolute inset-0 z-[1]"
+          style={{
+            background:
+              "linear-gradient(90deg, rgba(0,166,62,0.92) 0%, rgba(0,160,60,0.9) max(54%, 860px), rgba(0,166,62,0.1) max(84%, 1240px))",
+          }}
+        />
       </>
     );
   }

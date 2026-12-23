@@ -132,7 +132,7 @@ Every photo or video hero uses the shared pieces in `src/components/ui/PageHero.
 
 - **Type** (`HERO_TYPE`): page heroes have a yellow tracked-caps eyebrow, a Caprasimo headline in white with highlighted words in `brand-yellow`, and DM Sans body. The home hero headline (`homeTitle`) is sentence case on two lines, white then yellow, with a hard `brand-deep` shadow, like the Clicki page (client direction, Dec 2026, an exception to title caps). The tagline under it is Caprasimo, upright, in white (`tagline`).
 - **Headline** (`HeroTitle`): one array entry per line. Lines rise out of a mask on tablet and up. On phones they flow and the browser balances them.
-- **Overlay** (`HeroOverlay`): brand green (354 C) is the lead field for heroes, per the sheet. The home video takes a 354 C multiply wash; photos take a deep to bright green diagonal. This tints the footage green by design.
+- **Overlay** (`HeroOverlay`): brand green (354 C) is the lead field for heroes, per the sheet. The home video has bright green behind the copy that fades out over the house and truck; photos take a deep to bright green diagonal.
 - **Gutter** (`.hero-gutter`): matches the nav, so every headline sits directly under the logo.
 
 ---

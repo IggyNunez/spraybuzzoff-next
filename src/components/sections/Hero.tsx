@@ -146,7 +146,7 @@ export function Hero() {
         </motion.p>
 
         <motion.p
-          className="font-body font-bold text-[1.05rem] leading-relaxed text-white [text-wrap:balance] md:whitespace-nowrap mb-8"
+          className="font-body font-bold text-[1.05rem] lg:text-[1.2rem] leading-relaxed text-white [text-shadow:-1px_1px_0_var(--color-brand-deep)] [text-wrap:balance] md:whitespace-nowrap mb-8"
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.75, ease: EASE }}
