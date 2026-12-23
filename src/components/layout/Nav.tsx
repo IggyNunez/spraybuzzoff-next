@@ -70,7 +70,7 @@ export function Nav() {
     <>
       {/* ── Desktop Nav ── */}
       <motion.nav
-        className="hidden md:block fixed top-0 left-0 right-0 z-[100]"
+        className="hidden min-[1100px]:block fixed top-0 left-0 right-0 z-[100]"
         initial={false}
         animate={{ height: scrolled ? 70 : 140 }}
         transition={{ duration: DURATION, ease: EASE }}
@@ -186,7 +186,7 @@ export function Nav() {
       </motion.nav>
 
       {/* ── Mobile Nav ── */}
-      <nav className="md:hidden fixed top-0 left-0 right-0 z-[100] px-4 pt-3 flex items-start justify-between">
+      <nav className="min-[1100px]:hidden fixed top-0 left-0 right-0 z-[100] px-4 pt-3 flex items-start justify-between">
         {/* Big logo - visible at top, collapses on scroll */}
         <motion.a
           href="/"
@@ -288,7 +288,7 @@ export function Nav() {
           <>
             {/* Backdrop */}
             <motion.div
-              className="md:hidden fixed inset-0 z-[200] bg-black/50"
+              className="min-[1100px]:hidden fixed inset-0 z-[200] bg-black/50"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
@@ -298,7 +298,7 @@ export function Nav() {
 
             {/* Outer motion div animates the slide, inner divs handle shape + content */}
             <motion.div
-              className="md:hidden fixed top-1/2 right-3 -translate-y-1/2 z-[201] w-[270px]"
+              className="min-[1100px]:hidden fixed top-1/2 right-3 -translate-y-1/2 z-[201] w-[270px]"
               style={{
                 background: "#154734",
                 clipPath: CARD_CLIP,
