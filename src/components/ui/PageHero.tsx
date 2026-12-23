@@ -51,14 +51,22 @@ export function HeroOverlay({ variant = "photo" }: { variant?: "video" | "photo"
       <>
         {/* Bright green behind the copy, fading out so the house and truck keep
             their own colors: in Oct the client asked us not to turn the whole
-            video green. The px floors keep the copy covered on narrow screens,
-            so phones get the green full width. */}
+            video green. Phones and tablets fade downward, computers to the right.
+            The px floors keep the one-line copy covered. */}
         <div
           aria-hidden
-          className="absolute inset-0 z-[1]"
+          className="absolute inset-0 z-[1] lg:hidden"
           style={{
             background:
-              "linear-gradient(90deg, rgb(0,166,62) 25%, rgba(0,160,60,0.9) max(50%, 780px), rgba(0,166,62,0.05) max(70%, 1040px))",
+              "linear-gradient(180deg, rgba(0,166,62,0.9) 0%, rgba(0,160,60,0.88) 58%, rgba(0,166,62,0.15) 88%)",
+          }}
+        />
+        <div
+          aria-hidden
+          className="absolute inset-0 z-[1] hidden lg:block"
+          style={{
+            background:
+              "linear-gradient(90deg, rgb(0,166,62) 25%, rgba(0,160,60,0.92) max(50%, 865px), rgba(0,166,62,0.05) max(70%, 1080px))",
           }}
         />
       </>
