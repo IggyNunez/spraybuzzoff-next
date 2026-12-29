@@ -170,8 +170,7 @@ export default function ContactPage() {
                       <motion.div
                         key={t.label}
                         whileHover="hover"
-                        className="rounded-xl p-4"
-                        style={{ background: "#fff", border: "1px solid rgba(21,71,52,0.1)", boxShadow: "0 2px 12px rgba(0,0,0,0.04)" }}
+                        className="rounded-xl p-4 bg-white border-2 border-brand-deep shadow-pop"
                       >
                         <BrandBadge glyph={t.glyph} size={40} delay={0.1 + ti * 0.08} />
                         <p className="font-body font-bold text-[0.82rem] mt-2 mb-0.5" style={{ color: "#1C2B1E" }}>{t.label}</p>
@@ -215,8 +214,7 @@ export default function ContactPage() {
               {/* Right - form */}
               <FadeIn delay={0.15}>
                 <div
-                  className="rounded-2xl p-8 lg:p-10"
-                  style={{ background: "#fff", boxShadow: "0 4px 40px rgba(21,71,52,0.08)", border: "1px solid rgba(21,71,52,0.08)" }}
+                  className="rounded-2xl p-8 lg:p-10 bg-white border-2 border-brand-deep shadow-pop-lg"
                 >
                   {submitted ? (
                     <div className="flex flex-col items-center justify-center h-full py-12 text-center">
@@ -232,8 +230,7 @@ export default function ContactPage() {
                       </p>
                       <button
                         onClick={openBooking}
-                        className="group inline-flex items-center justify-center gap-2 font-body font-bold text-[0.82rem] tracking-[0.12em] uppercase text-white w-full px-8 py-4 rounded-full transition-all hover:opacity-90"
-                        style={{ background: "#FA4616" }}
+                        className="group inline-flex items-center justify-center gap-2 font-body font-bold text-[0.82rem] tracking-[0.12em] uppercase btn-pop w-full px-8 py-4 rounded-full"
                       >
                         Pick Your Date &amp; Time
                         <ArrowIcon className="group-hover:translate-x-1 transition-transform" />
@@ -386,8 +383,7 @@ export default function ContactPage() {
                         <button
                           type="submit"
                           disabled={isSubmitting}
-                          className={`group w-full inline-flex items-center justify-center gap-2 font-body font-bold text-[0.82rem] tracking-[0.12em] uppercase text-white px-8 py-4 rounded-full transition-all mt-2 ${isSubmitting ? "opacity-50 cursor-not-allowed" : "hover:opacity-90"}`}
-                          style={{ background: "#FA4616" }}
+                          className={`group w-full inline-flex items-center justify-center gap-2 font-body font-bold text-[0.82rem] tracking-[0.12em] uppercase btn-pop px-8 py-4 rounded-full mt-2 ${isSubmitting ?"opacity-50 cursor-not-allowed" :""}`}
                         >
                           {isSubmitting ? "Sending..." : "Book Now"}
                           {!isSubmitting && <ArrowIcon className="group-hover:translate-x-1 transition-transform" />}
@@ -406,21 +402,20 @@ export default function ContactPage() {
         </section>
 
         {/* ── Gorilladesk CTA ── */}
-        <section className="py-14" style={{ background: "#0F3224" }}>
+        <section className="py-14 bg-brand-green">
           <div className="max-w-[900px] mx-auto px-[clamp(20px,4vw,48px)] flex flex-col md:flex-row items-center justify-between gap-6">
             <FadeIn>
               <p className="font-display title-caps text-[clamp(22px,3vw,36px)] text-white leading-tight">
                 Prefer to book online instantly?
               </p>
-              <p className="font-body text-white/60 text-[0.88rem] mt-1">
+              <p className="font-body font-bold text-white text-[1.2rem] mt-2">
                 Use our booking portal - select your service, pick a time, done.
               </p>
             </FadeIn>
             <FadeIn delay={0.1} className="shrink-0">
               <button
                 onClick={openBooking}
-                className="group inline-flex items-center gap-2 font-body font-bold text-[0.78rem] tracking-[0.12em] uppercase text-white px-10 py-4 rounded-full transition-all hover:opacity-90 whitespace-nowrap"
-                style={{ background: "#FA4616" }}
+                className="group inline-flex items-center gap-2 font-body font-bold text-[0.78rem] tracking-[0.12em] uppercase btn-pop px-10 py-4 rounded-full  whitespace-nowrap"
               >
                 Open Booking Portal
                 <ArrowIcon className="group-hover:translate-x-1 transition-transform" />

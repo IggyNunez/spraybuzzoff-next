@@ -258,7 +258,7 @@ export function StepBadge({ glyph, num, size = 72, delay = 0 }: { glyph: GlyphNa
       <BrandBadge glyph={glyph} size={size} delay={delay} />
       <motion.span
         className="absolute -top-1 -right-2 flex items-center justify-center rounded-full bg-brand-deep text-brand-yellow font-display leading-none border-2 border-white"
-        style={{ width: size * 0.42, height: size * 0.42, fontSize: size * 0.19 }}
+        style={{ width: size * 0.48, height: size * 0.48, fontSize: size * 0.28 }}
         initial={{ scale: 0, opacity: 0 }}
         whileInView={{ scale: 1, opacity: 1 }}
         viewport={{ once: true, margin: "0px 0px -40px 0px" }}

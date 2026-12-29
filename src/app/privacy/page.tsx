@@ -9,11 +9,10 @@ export default function PrivacyPage() {
       <Nav />
       <main>
         {/* Hero */}
-        <section className="bg-brand-deep pt-40 pb-16">
+        <section className="bg-brand-green pt-40 pb-16">
           <div className="max-w-[800px] mx-auto px-[clamp(20px,4vw,48px)]">
             <p
-              className="font-body font-bold text-[0.72rem] tracking-[0.25em] uppercase mb-3"
-              style={{ color: "#EFDF00" }}
+              className="eyebrow-pill mb-4"
             >
               Legal
             </p>

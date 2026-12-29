@@ -29,7 +29,7 @@ const SERVICE_OPTIONS = [
 ];
 
 const inputClasses =
-  "w-full bg-white/[0.06] border border-white/[0.12] rounded-[10px] px-4 py-3 font-body text-sm text-white placeholder:text-white/25 focus:outline-none focus:border-gold-500 transition-colors duration-200";
+  "w-full bg-white border-2 border-brand-deep/60 rounded-[10px] px-4 py-3 font-body text-sm text-brand-dark placeholder:text-brand-dark/55 focus:outline-none focus:border-brand-deep focus:ring-2 focus:ring-brand-yellow transition-colors duration-200";
 
 export function ContactForm() {
   const [submitted, setSubmitted] = useState(false);
@@ -90,7 +90,7 @@ export function ContactForm() {
   if (submitted) {
     return (
       <motion.div
-        className="frost-dark rounded-[20px] p-10 text-center shadow-[0_8px_32px_rgba(0,0,0,0.2)]"
+        className="bg-brand-cream border-2 border-brand-deep shadow-pop-lg rounded-[20px] p-6 sm:p-10 text-center"
         initial={{ opacity: 0, scale: 0.95 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ duration: 0.5 }}
@@ -99,21 +99,20 @@ export function ContactForm() {
         <p className="font-body font-bold text-[0.72rem] tracking-[0.22em] uppercase mb-2" style={{ color: "#FA4616" }}>
           Step 1 Complete
         </p>
-        <h3 className="font-display text-2xl text-white mb-3">
+        <h3 className="font-display text-2xl text-brand-deep mb-3">
           You&apos;re In!
         </h3>
-        <p className="font-body text-[0.95rem] text-white/75 mb-6">
+        <p className="font-body text-[0.95rem] text-brand-dark/80 mb-6">
           Your info has been received. Now pick your preferred date &amp; time to lock in your first visit.
         </p>
         <button
           onClick={openBooking}
-          className="group inline-flex items-center justify-center gap-2 font-body font-bold text-[0.82rem] tracking-[0.12em] uppercase text-brand-deep px-8 py-3.5 rounded-full transition-colors duration-200 hover:opacity-90"
-          style={{ background: "#FA4616" }}
+          className="group inline-flex items-center justify-center gap-2 font-body font-bold text-[0.82rem] tracking-[0.12em] uppercase btn-pop px-8 py-3.5 rounded-full"
         >
           Pick Your Date &amp; Time
           <ArrowIcon className="group-hover:translate-x-1 transition-transform" />
         </button>
-        <p className="font-body text-[0.78rem] text-white/40 mt-4">
+        <p className="font-body text-[0.78rem] text-brand-dark/70 mt-4">
           Or we&apos;ll call you within 1 business day to schedule.
         </p>
       </motion.div>
@@ -121,14 +120,14 @@ export function ContactForm() {
   }
 
   return (
-    <div className="frost-dark rounded-[20px] p-10 shadow-[0_8px_32px_rgba(0,0,0,0.2)]">
-      <h3 className="font-display text-xl text-white mb-6">
+    <div className="bg-brand-cream border-2 border-brand-deep shadow-pop-lg rounded-[20px] p-6 sm:p-10">
+      <h3 className="font-display text-2xl text-brand-deep mb-6">
         Book Your First Service
       </h3>
       <form onSubmit={handleSubmit} className="space-y-4">
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label className="font-body text-[0.82rem] font-bold uppercase tracking-wider text-white mb-1.5 block">
+            <label className="font-body text-[0.82rem] font-bold uppercase tracking-wider text-brand-deep mb-1.5 block">
               First Name
             </label>
             <input
@@ -141,7 +140,7 @@ export function ContactForm() {
             />
           </div>
           <div>
-            <label className="font-body text-[0.82rem] font-bold uppercase tracking-wider text-white mb-1.5 block">
+            <label className="font-body text-[0.82rem] font-bold uppercase tracking-wider text-brand-deep mb-1.5 block">
               Last Name
             </label>
             <input
@@ -157,7 +156,7 @@ export function ContactForm() {
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label className="font-body text-[0.82rem] font-bold uppercase tracking-wider text-white mb-1.5 block">
+            <label className="font-body text-[0.82rem] font-bold uppercase tracking-wider text-brand-deep mb-1.5 block">
               Email
             </label>
             <input
@@ -170,7 +169,7 @@ export function ContactForm() {
             />
           </div>
           <div>
-            <label className="font-body text-[0.82rem] font-bold uppercase tracking-wider text-white mb-1.5 block">
+            <label className="font-body text-[0.82rem] font-bold uppercase tracking-wider text-brand-deep mb-1.5 block">
               Phone
             </label>
             <input
@@ -184,7 +183,7 @@ export function ContactForm() {
         </div>
 
         <div>
-          <label className="font-body text-[0.82rem] font-bold uppercase tracking-wider text-white mb-1.5 block">
+          <label className="font-body text-[0.82rem] font-bold uppercase tracking-wider text-brand-deep mb-1.5 block">
             Street Address
           </label>
           <input
@@ -197,7 +196,7 @@ export function ContactForm() {
         </div>
 
         <div>
-          <label className="font-body text-[0.82rem] font-bold uppercase tracking-wider text-white mb-1.5 block">
+          <label className="font-body text-[0.82rem] font-bold uppercase tracking-wider text-brand-deep mb-1.5 block">
             Service Interested In
           </label>
           <select
@@ -218,7 +217,7 @@ export function ContactForm() {
         </div>
 
         <div>
-          <label className="font-body text-[0.82rem] font-bold uppercase tracking-wider text-white mb-1.5 block">
+          <label className="font-body text-[0.82rem] font-bold uppercase tracking-wider text-brand-deep mb-1.5 block">
             How did you hear about us?
           </label>
           <select
@@ -239,7 +238,7 @@ export function ContactForm() {
         </div>
 
         <div>
-          <label className="font-body text-[0.82rem] font-bold uppercase tracking-wider text-white mb-1.5 block">
+          <label className="font-body text-[0.82rem] font-bold uppercase tracking-wider text-brand-deep mb-1.5 block">
             Message (Optional)
           </label>
           <textarea
@@ -250,10 +249,10 @@ export function ContactForm() {
           />
         </div>
 
-        <TurnstileWidget theme="dark" ref={turnstile} />
+        <TurnstileWidget theme="light" ref={turnstile} />
 
         {error && (
-          <p className="font-body text-sm text-red-400 bg-red-400/10 rounded-lg px-4 py-2">
+          <p className="font-body text-sm text-red-700 bg-red-100 rounded-lg px-4 py-2">
             {error}
           </p>
         )}

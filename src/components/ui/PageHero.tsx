@@ -23,16 +23,15 @@ export const HERO_TYPE = {
   // phone on one line. Measured, not guessed.
   title:
     "font-display text-[clamp(36px,6vw,88px)] leading-[1.04] text-white mb-5 [text-wrap:balance]",
-  // Brand sheet: all caps is for short emphasis, and the home hero headline is
-  // its main example. Caps run about 13x the font size on the longer line, so
-  // the size scales with the viewport (6.6vw) to fit at every width; a fixed
-  // 84px ran off the screen below about 1280px.
+  // Sentence case with a hard shadow, like the client's Clicki page (Dec 2026).
+  // An exception to the title caps rule, so normal-case must be important to
+  // beat the h1.font-display rule in globals.css.
   homeTitle:
-    "font-display uppercase text-[clamp(34px,6.6vw,84px)] leading-[1.02] text-white mb-4 [text-wrap:balance] drop-shadow-[0_2px_14px_rgba(0,0,0,0.35)]",
+    "font-display normal-case! text-[clamp(34px,6.6vw,84px)] leading-[1.02] text-white mb-4 [text-shadow:-0.04em_0.05em_0_var(--color-brand-deep)]",
   // Tagline in the brand display face, upright. Caprasimo has no italic and
   // a single weight, so never add italic or bold here.
   tagline:
-    "font-display text-[clamp(1.4rem,2.6vw,2.4rem)] leading-tight text-brand-yellow mb-4 drop-shadow-[0_2px_10px_rgba(0,0,0,0.7)]",
+    "font-display text-[clamp(1.4rem,2.6vw,2.4rem)] leading-tight text-white mb-4 drop-shadow-[0_2px_10px_rgba(0,0,0,0.7)]",
   accent: "text-brand-yellow",
   body: "font-body text-[1.05rem] leading-relaxed text-white/85 max-w-[34rem]",
 } as const;
@@ -50,13 +49,26 @@ export function HeroOverlay({ variant = "photo" }: { variant?: "video" | "photo"
   if (variant === "video") {
     return (
       <>
-        {/* 30%, down from 80% at the client's request (Oct 13): at 80% the whole
-            video went green. 30% keeps a brand-green cast while the house and
-            truck read in their own colors. The text-side gradient below is what
-            keeps the headline legible, so it is unchanged. */}
-        <div aria-hidden className="absolute inset-0 z-[1] bg-brand-green mix-blend-multiply opacity-30" />
-        <div aria-hidden className="absolute inset-0 z-[1] bg-gradient-to-r from-brand-deeper/70 via-brand-deep/25 to-transparent" />
-        <div aria-hidden className="absolute inset-0 z-[1] bg-gradient-to-b from-black/30 via-transparent to-black/50" />
+        {/* Bright green behind the copy, fading out so the house and truck keep
+            their own colors: in Oct the client asked us not to turn the whole
+            video green. Phones and tablets fade downward, computers to the right.
+            The px floors keep the one-line copy covered. */}
+        <div
+          aria-hidden
+          className="absolute inset-0 z-[1] lg:hidden"
+          style={{
+            background:
+              "linear-gradient(180deg, rgba(0,166,62,0.9) 0%, rgba(0,160,60,0.88) 58%, rgba(0,166,62,0.15) 88%)",
+          }}
+        />
+        <div
+          aria-hidden
+          className="absolute inset-0 z-[1] hidden lg:block"
+          style={{
+            background:
+              "linear-gradient(90deg, rgb(0,166,62) 25%, rgba(0,160,60,0.92) max(50%, 865px), rgba(0,166,62,0.05) max(70%, 1080px))",
+          }}
+        />
       </>
     );
   }
@@ -64,7 +76,7 @@ export function HeroOverlay({ variant = "photo" }: { variant?: "video" | "photo"
     <div
       aria-hidden
       className="absolute inset-0 z-[1]"
-      style={{ background: "linear-gradient(135deg, rgba(21,71,52,0.88) 0%, rgba(0,177,64,0.72) 100%)" }}
+      style={{ background: "linear-gradient(135deg, rgba(21,71,52,0.88) 0%, rgba(0,166,62,0.72) 100%)" }}
     />
   );
 }
@@ -89,7 +101,7 @@ export function HeroTitle({
   lines: React.ReactNode[];
   delay?: number;
   className?: string;
-  /** "home" is the all-caps home hero headline from the brand sheet. */
+  /** "home" is the sentence-case home headline; its lines stay separate on phones too. */
   variant?: "page" | "home";
 }) {
   return (
@@ -106,7 +118,7 @@ export function HeroTitle({
           {i > 0 && " "}
           {/* Padding plus matching negative margin keeps descenders out of
               the mask without changing the line spacing. */}
-          <span className="md:block md:overflow-hidden md:pb-[0.12em] md:-mb-[0.12em]">
+          <span className={`md:block md:overflow-hidden md:pb-[0.2em] md:-mb-[0.2em] ${variant === "home" ? "block" : ""}`}>
             <motion.span
               className="md:block"
               initial={{ y: "110%" }}

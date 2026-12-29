@@ -70,7 +70,7 @@ export function Nav() {
     <>
       {/* ── Desktop Nav ── */}
       <motion.nav
-        className="hidden md:block fixed top-0 left-0 right-0 z-[100]"
+        className="hidden min-[1100px]:block fixed top-0 left-0 right-0 z-[100]"
         initial={false}
         animate={{ height: scrolled ? 70 : 140 }}
         transition={{ duration: DURATION, ease: EASE }}
@@ -112,7 +112,7 @@ export function Nav() {
               background: "#154734",
               borderRadius: 9999,
               padding: "3px",
-              boxShadow: "0 4px 24px rgba(0,0,0,0.12)",
+              boxShadow: "var(--shadow-pop)",
             }}
           >
             <motion.div
@@ -176,7 +176,7 @@ export function Nav() {
 
               <button
                 onClick={openBooking}
-                className="font-body text-[0.68rem] font-extrabold tracking-[0.08em] uppercase text-brand-deep bg-brand-yellow border-2 border-brand-deep hover:bg-gold-400 px-5 py-[6px] rounded-full transition-colors duration-200 ml-1 whitespace-nowrap"
+                className="font-body text-[0.68rem] font-extrabold tracking-[0.08em] uppercase text-brand-deep bg-brand-yellow border-2 border-brand-deep shadow-pop-sm hover:bg-gold-400 px-5 py-[6px] rounded-full transition-colors duration-200 ml-1 whitespace-nowrap"
               >
                 Book Now
               </button>
@@ -186,7 +186,7 @@ export function Nav() {
       </motion.nav>
 
       {/* ── Mobile Nav ── */}
-      <nav className="md:hidden fixed top-0 left-0 right-0 z-[100] px-4 pt-3 flex items-start justify-between">
+      <nav className="min-[1100px]:hidden fixed top-0 left-0 right-0 z-[100] px-4 pt-3 flex items-start justify-between">
         {/* Big logo - visible at top, collapses on scroll */}
         <motion.a
           href="/"
@@ -218,7 +218,7 @@ export function Nav() {
             background: "#154734",
             borderRadius: 9999,
             padding: "3px",
-            boxShadow: "0 4px 18px rgba(0,0,0,0.12)",
+            boxShadow: "var(--shadow-pop)",
           }}
         >
           <motion.div
@@ -288,7 +288,7 @@ export function Nav() {
           <>
             {/* Backdrop */}
             <motion.div
-              className="md:hidden fixed inset-0 z-[200] bg-black/50"
+              className="min-[1100px]:hidden fixed inset-0 z-[200] bg-black/50"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
@@ -298,12 +298,12 @@ export function Nav() {
 
             {/* Outer motion div animates the slide, inner divs handle shape + content */}
             <motion.div
-              className="md:hidden fixed top-1/2 right-3 -translate-y-1/2 z-[201] w-[270px]"
+              className="min-[1100px]:hidden fixed top-1/2 right-3 -translate-y-1/2 z-[201] w-[270px]"
               style={{
                 background: "#154734",
                 clipPath: CARD_CLIP,
                 padding: "3px",
-                boxShadow: "0 8px 40px rgba(0,0,0,0.15)",
+                boxShadow: "var(--shadow-pop)",
               }}
               initial={{ x: "110%", opacity: 0 }}
               animate={{ x: 0, opacity: 1 }}
@@ -370,7 +370,7 @@ export function Nav() {
                   {/* Book Now */}
                   <motion.button
                     onClick={() => { closeMobile(); openBooking(); }}
-                    className="block w-full font-body text-[0.7rem] font-extrabold tracking-[0.08em] uppercase text-brand-deep bg-brand-yellow border-2 border-brand-deep hover:bg-gold-400 py-2 rounded-full transition-colors text-center"
+                    className="block w-full font-body text-[0.7rem] font-extrabold tracking-[0.08em] uppercase text-brand-deep bg-brand-yellow border-2 border-brand-deep shadow-pop-sm hover:bg-gold-400 py-2 rounded-full transition-colors text-center"
                     initial={{ opacity: 0, y: 8 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: 0.2, ease: EASE }}

@@ -9,7 +9,6 @@ import { useBooking } from "@/components/ui/BookingDrawer";
 import { PageHero, HERO_TYPE } from "@/components/ui/PageHero";
 import { BrandBadge, BadgeStat, StepBadge, type GlyphName } from "@/components/ui/BrandBadge";
 import { AVERAGE_RATING } from "@/lib/reviews";
-import Image from "next/image";
 import Link from "next/link";
 
 const EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
@@ -96,7 +95,7 @@ export default function AboutPage() {
           <div className="max-w-[1920px] mx-auto px-[clamp(20px,4vw,48px)]">
             <div className="grid md:grid-cols-2 gap-12 lg:gap-20 items-center">
               <FadeIn delay={0.1}>
-                <div className="relative rounded-2xl overflow-hidden shadow-2xl aspect-[4/5]">
+                <div className="relative rounded-2xl overflow-hidden border-2 border-brand-deep shadow-pop bg-brand-deep aspect-[4/5]">
                   <video
                     src="/assets/family-about-us.mp4"
                     autoPlay
@@ -115,7 +114,7 @@ export default function AboutPage() {
               </FadeIn>
 
               <FadeIn delay={0.2}>
-                <p className="font-body font-bold text-[0.72rem] tracking-[0.25em] uppercase mb-3" style={{ color: "#EFDF00" }}>
+                <p className="font-body font-bold text-[0.72rem] tracking-[0.25em] uppercase mb-3" style={{ color: "#FA4616" }}>
                   The Core Mission
                 </p>
                 <h2 className="font-display text-[clamp(36px,4.5vw,60px)] leading-[1.05] mb-1" style={{ color: "#154734" }}>
@@ -143,8 +142,8 @@ export default function AboutPage() {
                     { glyph: "shield" as const, to: 0, label: "Synthetic Pesticides" },
                     { glyph: "leaf" as const, to: 100, suffix: "%", label: "Plant-Based" },
                   ].map((s, si) => (
-                    <div key={s.label} className="rounded-xl px-4 py-5 bg-brand-deep">
-                      <BadgeStat {...s} onDark delay={0.1 + si * 0.1} />
+                    <div key={s.label} className="rounded-xl px-4 py-5 bg-white border-2 border-brand-deep shadow-pop">
+                      <BadgeStat {...s} delay={0.1 + si * 0.1} />
                     </div>
                   ))}
                 </div>
@@ -170,7 +169,7 @@ export default function AboutPage() {
               {VALUES.map((v, i) => (
                 <FadeIn key={v.num} delay={i * 0.1}>
                   <motion.div
-                    className="rounded-2xl p-8 relative overflow-hidden bg-brand-deep h-full"
+                    className="rounded-2xl p-8 relative bg-brand-cream border-2 border-brand-deep shadow-pop h-full"
                     variants={{ hover: { y: -6, transition: { type: "spring", stiffness: 320, damping: 22 } } }}
                     whileHover="hover"
                   >
@@ -178,11 +177,11 @@ export default function AboutPage() {
                     <div className="mb-5">
                       <StepBadge glyph={VALUE_GLYPH[v.num] ?? "check"} num={String(Number(v.num))} size={60} delay={0.15 + i * 0.12} />
                     </div>
-                    <p className="font-display title-caps text-[clamp(22px,2.5vw,30px)] leading-tight mb-3" style={{ color: "#EFDF00" }}>
+                    <p className="font-display title-caps text-[clamp(22px,2.5vw,30px)] leading-tight mb-3 text-brand-deep">
                       {v.title}
                     </p>
-                    <div className="h-[1px] mb-4" style={{ background: "rgba(255,255,255,0.12)" }} />
-                    <p className="font-body text-[0.95rem] leading-relaxed text-white/80">
+                    <div className="h-[1px] mb-4" style={{ background: "rgba(21,71,52,0.2)" }} />
+                    <p className="font-body text-[0.95rem] leading-relaxed text-brand-dark/80">
                       {v.body}
                     </p>
                   </motion.div>
@@ -211,31 +210,31 @@ export default function AboutPage() {
             </FadeIn>
 
             <FadeIn delay={0.2}>
-              <div className="rounded-2xl overflow-hidden shadow-lg" style={{ border: "1px solid rgba(21,71,52,0.12)" }}>
+              <div className="rounded-2xl overflow-hidden border-2 border-brand-deep shadow-pop-lg bg-brand-deep">
                 {/* Header row */}
-                <div className="grid grid-cols-3 font-body font-bold text-[0.78rem] tracking-[0.12em] uppercase" style={{ background: "#154734", color: "white" }}>
-                  <div className="px-6 py-4">Feature</div>
-                  <div className="px-6 py-4 border-l" style={{ borderColor: "rgba(255,255,255,0.15)" }}>
-                    <span style={{ color: "#FA4616" }}>Buzz Off</span>
+                <div className="grid grid-cols-3 font-body font-bold text-[0.64rem] sm:text-[0.78rem] tracking-[0.06em] sm:tracking-[0.12em] uppercase" style={{ background: "#154734", color: "white" }}>
+                  <div className="px-2.5 sm:px-6 py-4 min-w-0 [overflow-wrap:anywhere]">Feature</div>
+                  <div className="px-2.5 sm:px-6 py-4 min-w-0 [overflow-wrap:anywhere] border-l" style={{ borderColor: "rgba(255,255,255,0.15)" }}>
+                    <span className="text-brand-yellow">Buzz Off</span>
                   </div>
-                  <div className="px-6 py-4 border-l" style={{ borderColor: "rgba(255,255,255,0.15)" }}>Traditional</div>
+                  <div className="px-2.5 sm:px-6 py-4 min-w-0 [overflow-wrap:anywhere] border-l" style={{ borderColor: "rgba(255,255,255,0.15)" }}>Traditional</div>
                 </div>
                 {/* Data rows */}
                 {DIFF_ROWS.map((row, i) => (
                   <motion.div
                     key={row.feature}
                     whileHover="hover"
-                    className="grid grid-cols-3 font-body text-[0.88rem]"
+                    className="grid grid-cols-3 font-body text-[0.76rem] sm:text-[0.88rem]"
                     style={{ background: i % 2 === 0 ? "#fff" : "#E0F6E8", borderTop: "1px solid rgba(21,71,52,0.07)" }}
                   >
-                    <div className="px-6 py-4 font-semibold" style={{ color: "#1C2B1E" }}>{row.feature}</div>
-                    <div className="px-6 py-4 font-bold border-l" style={{ color: "#154734", borderColor: "rgba(21,71,52,0.1)" }}>
-                      <span className="flex items-start gap-2.5">
+                    <div className="px-2.5 sm:px-6 py-4 min-w-0 [overflow-wrap:anywhere] font-semibold" style={{ color: "#1C2B1E" }}>{row.feature}</div>
+                    <div className="px-2.5 sm:px-6 py-4 min-w-0 [overflow-wrap:anywhere] font-bold border-l" style={{ color: "#154734", borderColor: "rgba(21,71,52,0.1)" }}>
+                      <span className="flex flex-col sm:flex-row items-start gap-2.5">
                         <BrandBadge glyph="check" size={22} delay={0.1 + i * 0.07} className="-mt-0.5" />
                         {row.buzzOff}
                       </span>
                     </div>
-                    <div className="px-6 py-4 border-l" style={{ color: "#6B7B6E", borderColor: "rgba(21,71,52,0.1)" }}>
+                    <div className="px-2.5 sm:px-6 py-4 min-w-0 [overflow-wrap:anywhere] border-l" style={{ color: "#6B7B6E", borderColor: "rgba(21,71,52,0.1)" }}>
                       {row.traditional}
                     </div>
                   </motion.div>
@@ -246,46 +245,32 @@ export default function AboutPage() {
         </section>
 
         {/* ── CTA ── */}
-        <section className="relative py-[clamp(64px,8vw,100px)] overflow-hidden">
-          {/* Background image */}
-          <Image
-            src="/assets/bottom-bar-petprevention.JPG"
-            alt="Buzz Off family-owned plant-based pest control serving the Inland Empire and San Gabriel Valley"
-            fill
-            className="object-cover object-center"
-          />
-          {/* Green overlay */}
-          <div
-            className="absolute inset-0"
-            style={{ background: "linear-gradient(135deg, rgba(21,71,52,0.88), rgba(0,177,64,0.72))" }}
-          />
+        <section className="relative py-[clamp(64px,8vw,100px)] bg-brand-green">
           <div className="relative z-10 max-w-[700px] mx-auto px-[clamp(20px,4vw,48px)] text-center">
             <FadeIn>
               <h2 className="font-display text-[clamp(36px,4.8vw,72px)] leading-[1.05] text-white mb-4">
                 Made for Families,<br />
-                <span style={{ color: "#EFDF00" }}>Built for Backyards.</span>
+                <span className="text-brand-yellow pop-text">Built for Backyards.</span>
               </h2>
-              <p className="font-body text-white/75 text-[1rem] mb-8 leading-relaxed">
+              <p className="font-body font-bold text-white text-[1.2rem] mb-8 leading-relaxed">
                 Book your first service in minutes. No contracts. No harsh chemicals. Just safer pest control for your family.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <button
                   onClick={openBooking}
-                  className="group inline-flex items-center justify-center gap-2 font-body font-bold text-[0.78rem] tracking-[0.12em] uppercase text-white px-10 py-4 rounded-full transition-all hover:opacity-90"
-                  style={{ background: "#FA4616" }}
+                  className="group inline-flex items-center justify-center gap-2 font-body font-bold text-[0.78rem] tracking-[0.12em] uppercase btn-pop px-10 py-4 rounded-full"
                 >
                   Book Your First Service
                   <ArrowIcon className="group-hover:translate-x-1 transition-transform" />
                 </button>
                 <Link
                   href="/contact"
-                  className="inline-flex items-center justify-center gap-2 font-body font-bold text-[0.78rem] tracking-[0.12em] uppercase px-10 py-4 rounded-full transition-all hover:bg-white/10"
-                  style={{ border: "2px solid rgba(255,255,255,0.3)", color: "white" }}
+                  className="inline-flex items-center justify-center gap-2 font-body font-bold text-[0.78rem] tracking-[0.12em] uppercase px-10 py-4 rounded-full btn-pop-white"
                 >
                   Call the Team
                 </Link>
               </div>
-              <p className="font-body text-[0.78rem] text-white/40 mt-6 tracking-widest uppercase">
+              <p className="eyebrow-pill mt-8">
                 License #PR 10014 · SGV &amp; Inland Empire, CA
               </p>
             </FadeIn>

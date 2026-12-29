@@ -45,20 +45,20 @@ export function ComparisonChart() {
 
         {/* Table */}
         <motion.div
-          className="frost rounded-2xl overflow-hidden shadow-[0_8px_32px_rgba(0,0,0,0.06)]"
+          className="bg-white rounded-2xl overflow-hidden border-2 border-brand-deep shadow-pop-lg"
           initial={{ opacity: 0, y: 30 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ delay: 0.3, duration: 0.6 }}
         >
           {/* Table Header */}
           <div className="grid grid-cols-3 bg-brand-deep text-white">
-            <div className="p-4 font-body text-[0.7rem] font-bold tracking-[0.15em] uppercase">
+            <div className="px-2 py-4 sm:p-4 font-body text-[0.64rem] sm:text-[0.7rem] font-bold tracking-[0.06em] sm:tracking-[0.15em] uppercase">
               Feature
             </div>
-            <div className="p-4 font-body text-[0.7rem] font-bold tracking-[0.15em] uppercase text-center">
+            <div className="px-2 py-4 sm:p-4 font-body text-[0.64rem] sm:text-[0.7rem] font-bold tracking-[0.06em] sm:tracking-[0.15em] uppercase text-center">
               Buzz Off
             </div>
-            <div className="p-4 font-body text-[0.7rem] font-bold tracking-[0.15em] uppercase text-center">
+            <div className="px-2 py-4 sm:p-4 font-body text-[0.64rem] sm:text-[0.7rem] font-bold tracking-[0.06em] sm:tracking-[0.15em] uppercase text-center">
               Traditional
             </div>
           </div>
@@ -70,16 +70,16 @@ export function ComparisonChart() {
               whileHover="hover"
               className={`grid grid-cols-3 ${i % 2 === 0 ? "bg-white" : "bg-brand-cream/40"} ${i < COMPARISON_ROWS.length - 1 ? "border-b border-brand-deep/10" : ""}`}
             >
-              <div className="p-4 font-body text-[0.82rem] font-bold text-brand-dark">
+              <div className="px-2 py-4 sm:p-4 min-w-0 font-body text-[0.76rem] sm:text-[0.82rem] font-bold text-brand-dark">
                 {row.feature}
               </div>
-              <div className="p-4 font-body text-[0.82rem] text-brand-deep text-center flex items-center justify-center gap-2">
+              <div className="px-2 py-4 sm:p-4 min-w-0 font-body text-[0.76rem] sm:text-[0.82rem] text-brand-deep text-center flex flex-col sm:flex-row items-center justify-center gap-2">
                 <BrandBadge glyph="check" size={24} delay={0.15 + i * 0.08} />
-                <span className="text-left">{row.buzzoff}</span>
+                <span className="sm:text-left">{row.buzzoff}</span>
               </div>
-              <div className="p-4 font-body text-[0.82rem] text-brand-dark/50 text-center flex items-center justify-center gap-2">
+              <div className="px-2 py-4 sm:p-4 min-w-0 font-body text-[0.76rem] sm:text-[0.82rem] text-brand-dark/50 text-center flex flex-col sm:flex-row items-center justify-center gap-2">
                 <BrandBadge glyph="x" tone="muted" size={24} delay={0.2 + i * 0.08} />
-                <span className="text-left">{row.traditional}</span>
+                <span className="sm:text-left">{row.traditional}</span>
               </div>
             </motion.div>
           ))}
