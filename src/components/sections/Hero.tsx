@@ -129,9 +129,9 @@ export function Hero() {
         <HeroTitle
           variant="home"
           lines={[
-            <>Yes, it&rsquo;s natural.</>,
+            <>Ingredients matter</>,
             <span key="accent" className={HERO_TYPE.accent}>
-              Yes, it works.
+              outside, too.
             </span>,
           ]}
           delay={0.2}
@@ -144,7 +144,7 @@ export function Hero() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.55, ease: EASE }}
         >
-          Live Outside Again, Naturally.
+          Yes, it&rsquo;s natural. Yes, it works.
         </motion.p>
 
         <motion.p

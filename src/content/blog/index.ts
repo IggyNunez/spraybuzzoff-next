@@ -1,4 +1,5 @@
 import type { BlogPost } from "@/types/blog";
+import waspControlChinoHillsCa from "./wasp-control-chino-hills-ca";
 import ranchoCucamongaPost from "./pest-control-rancho-cucamonga";
 import mosquitoRanchoCucamongaPost from "./mosquito-control-rancho-cucamonga";
 import ecoFriendlyInlandEmpirePost from "./eco-friendly-pest-control-inland-empire";
@@ -40,6 +41,7 @@ import tickControlRanchoCucamongaCa from "./tick-control-rancho-cucamonga-ca";
 import rodentControlUplandCa from "./rodent-control-upland-ca";
 
 export const BLOG_POSTS: BlogPost[] = [
+  waspControlChinoHillsCa,
   rodentControlUplandCa,
   tickControlRanchoCucamongaCa,
   fallPestControlRanchoCucamongaCa,

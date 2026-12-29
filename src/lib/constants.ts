@@ -126,6 +126,8 @@ export const SERVICE_AREA_REGIONS: ServiceRegion[] = [
       "Rancho Cucamonga",
       "Upland",
       "Ontario",
+      "Chino",
+      "Chino Hills",
       "Claremont",
       "Glendora",
       "San Dimas",
